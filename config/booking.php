@@ -41,8 +41,10 @@ return [
 
     // Email recipients
     'email' => [
-        'admin' => env('BOOKING_ADMIN_EMAIL', 'admissions@amazingpalaceseattle.com'),
-        'info' => env('BOOKING_INFO_EMAIL', 'info@amazingpalaceseattle.com'),
+        // No hardcoded business addresses: set these in .env.
+        // They fall back to the site's MAIL_FROM_ADDRESS.
+        'admin' => env('BOOKING_ADMIN_EMAIL', env('MAIL_FROM_ADDRESS')),
+        'info' => env('BOOKING_INFO_EMAIL', env('MAIL_FROM_ADDRESS')),
         'bcc' => env('BOOKING_BCC_EMAIL', null),
     ],
 

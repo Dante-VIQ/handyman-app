@@ -13,8 +13,14 @@ use App\Mail\AdminBookingNotification;
 
 class EmailService
 {
-    private $adminEmail = 'admissions@amazingpalaceseattle.com';
-    private $infoEmail = 'info@amazingpalaceseattle.com';
+    private ?string $adminEmail;
+    private ?string $infoEmail;
+
+    public function __construct()
+    {
+        $this->adminEmail = config('booking.email.admin');
+        $this->infoEmail = config('booking.email.info');
+    }
 
     /**
      * Send booking confirmation to customer
@@ -23,7 +29,7 @@ class EmailService
     {
         try {
             Mail::to($booking->email)
-                ->cc($this->infoEmail)
+                ->cc(array_filter([$this->infoEmail]))
                 ->send(new BookingConfirmation($booking));
 
             return true;
@@ -39,7 +45,7 @@ class EmailService
     public function sendAdminNotification(Booking $booking): bool
     {
         try {
-            Mail::to($this->adminEmail)
+            Mail::to(array_filter([$this->adminEmail]))
                 ->send(new NewBookingNotification($booking));
 
             return true;
@@ -60,7 +66,7 @@ class EmailService
                 ->send(new BookingCancellation($booking, $reason));
 
             // Send to admin
-            Mail::to($this->adminEmail)
+            Mail::to(array_filter([$this->adminEmail]))
                 ->send(new BookingCancellation($booking, $reason, true));
 
             return true;
@@ -77,7 +83,7 @@ class EmailService
     {
         try {
             Mail::to($booking->email)
-                ->cc($this->adminEmail)
+                ->cc(array_filter([$this->adminEmail]))
                 ->send(new BookingReschedule($booking, $oldDate, $oldTime));
 
             return true;
