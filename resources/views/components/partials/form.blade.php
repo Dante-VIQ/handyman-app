@@ -14,6 +14,9 @@
 
                 <form action="{{ route('appointments.store') }}" method="POST" class="space-y-6">
                         @csrf
+                        <div style="position:absolute;left:-9999px" aria-hidden="true">
+                            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="first_name" class="block mb-2 font-semibold text-gray-800">First Name *</label>

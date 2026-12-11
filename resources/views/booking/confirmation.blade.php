@@ -147,7 +147,7 @@
             <div class="bg-blue-50 rounded-lg p-6 mb-8">
                 <h2 class="text-xl font-semibold text-gray-900 mb-2">Your Booking Reference</h2>
                 <div class="text-3xl font-bold text-blue-600 tracking-wider mb-4">
-                    {{ session('booking_reference') }}
+                    {{ $booking->booking_number }}
                 </div>
                 <p class="text-gray-600">Please keep this reference number for your records.</p>
             </div>
@@ -171,13 +171,13 @@
                         <svg class="w-5 h-5 text-blue-600 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
-                        <span>You'll receive a final confirmation with driver details</span>
+                        <span>You'll receive a final confirmation with your appointment details</span>
                     </li>
                 </ul>
             </div>
             
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('booking.form') }}" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                <a href="{{ route('booking.index') }}" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
                     Make Another Booking
                 </a>
                 <a href="/" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
@@ -185,6 +185,26 @@
                 </a>
             </div>
             
+            @if (session('error'))
+                <p class="mt-6 text-red-600">{{ session('error') }}</p>
+            @endif
+
+            @if ($booking->isUpcoming())
+                <div id="cancel" class="mt-8 pt-8 border-t border-gray-200 text-left">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Need to cancel?</h3>
+                    <form method="POST" action="{{ route('booking.cancel', $booking) }}"
+                        onsubmit="return confirm('Cancel this booking?');">
+                        @csrf
+                        <label for="cancel-reason" class="block text-sm text-gray-600 mb-1">Reason (optional)</label>
+                        <textarea id="cancel-reason" name="reason" maxlength="500" rows="2"
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 mb-3"></textarea>
+                        <button type="submit" class="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                            Cancel booking
+                        </button>
+                    </form>
+                </div>
+            @endif
+
             <div class="mt-8 pt-8 border-t border-gray-200">
                 <p class="text-gray-600">
                     Need immediate assistance? Call us at 
