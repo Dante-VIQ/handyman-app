@@ -220,8 +220,8 @@
             <!-- Action Buttons -->
             <div class="section text-center">
                 <p>Need to make changes to your appointment?</p>
-                <a href="{{ route('booking.cancel', $booking) }}" class="btn btn-secondary">Cancel Appointment</a>
-                <a href="{{ route('booking.reschedule', $booking) }}" class="btn">Reschedule</a>
+                <a href="{{ route('booking.confirm', $booking) . '#cancel' }}" class="btn btn-secondary">Cancel Appointment</a>
+                <p>To reschedule, reply to this email or call us.</p>
             </div>
 
             <!-- Contact Information -->

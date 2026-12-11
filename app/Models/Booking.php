@@ -13,6 +13,7 @@ class Booking extends Model
 
     protected $fillable = [
         'booking_number',
+        'public_token',
         'type',
         'appointment_date',
         'appointment_time',
@@ -45,6 +46,8 @@ class Booking extends Model
 
         static::creating(function ($booking) {
             $booking->booking_number = 'AP-' . strtoupper(uniqid());
+            // Unguessable token used in every customer-facing link (never the numeric id)
+            $booking->public_token = \Illuminate\Support\Str::random(40);
             $booking->status = 'pending';
         });
     }
@@ -146,7 +149,7 @@ class Booking extends Model
 
     public function isUpcoming()
     {
-        return $this->status === 'confirmed' &&
+        return in_array($this->status, ['pending', 'confirmed'], true) &&
                $this->appointment_date >= now()->toDateString();
     }
 

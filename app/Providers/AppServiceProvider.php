@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Models\User;
 use App\View\Components\Button;
 use Spatie\Permission\Models\Role;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -37,59 +40,22 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
-        // Only run database queries if the roles table exists
-        if (Schema::hasTable('roles')) {
-            // Create all roles from env
-            $roles = explode(',', env('MASTER_ROLES', ''));
-            foreach ($roles as $roleName) {
-                $roleName = trim($roleName);
-                if ($roleName !== '') {
-                    Role::firstOrCreate(['name' => $roleName]);
-                }
-            }
+        // Public forms send email and write to the database: limit abuse per IP
+        RateLimiter::for('booking-submit', fn (Request $r) => [
+            Limit::perMinute(5)->by($r->ip()),
+            Limit::perDay(30)->by($r->ip()),
+        ]);
+        RateLimiter::for('booking-lookup', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
+        RateLimiter::for('booking-manage', fn (Request $r) => Limit::perMinute(10)->by($r->ip()));
 
-            // Assign ENGINEER role to one specific email
-            $engineerEmail = env('ENGINEER_EMAIL');
-            if ($engineerEmail) {
-                $user = User::where('email', $engineerEmail)->first();
-                if ($user) {
-                    $user->syncRoles(['engineer']); // Priority role
-                }
-            }
+        // New accounts get the default (least-privileged) role. Elevated roles
+        // (master / engineer) are granted only by `php artisan roles:sync`
+        // or by an engineer through the admin UI - never by registering an email.
+        User::created(function (User $user) {
+            $defaultRole = config('roles.default', 'user');
 
-            // Assign master role to specific emails
-            $masterEmails = explode(',', env('MASTER_EMAILS', ''));
-
-            foreach ($masterEmails as $email) {
-                $email = trim($email);
-                if ($email !== '') {
-                    if ($user = User::where('email', $email)->first()) {
-                        $user->syncRoles(['master']); // Always force them to be master
-                    }
-                }
-            }
-
-            // ✔ Assign default user role to everyone else
-            User::created(function ($user) {
-                $defaultRole = env('DEFAULT_ROLE', 'user');
-
-                // Don't override engineer or master emails
-                if ($user->email === env('ENGINEER_EMAIL')) {
-                    return;
-                }
-
-                if (
-                    collect(explode(',', env('MASTER_EMAILS', '')))
-                        ->map(fn($e) => trim($e))
-                        ->contains($user->email)
-                ) {
-                    return;
-                }
-
-                // Assign default role
-                $user->assignRole($defaultRole);
-            });
-        }
+            $user->assignRole(Role::findOrCreate($defaultRole, 'web'));
+        });
 
         Blade::component('button', \App\View\Components\Button::class);
     }

@@ -157,15 +157,17 @@ public function showForm()
         } catch (\Exception $e) {
             DB::rollBack();
 
-            Log::error('Booking submission failed: ' . $e->getMessage(), [
-                'exception' => $e,
-                'request_data' => $request->all()
+            // Do not log the message or request body: SQL errors embed bound values
+            // (customer name, email, phone).
+            Log::error('Booking submission failed', [
+                'exception_class' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
             ]);
 
             return response()->json([
                 'success' => false,
                 'message' => 'An error occurred while processing your booking. Please try again or contact us.',
-                'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
     }
@@ -181,7 +183,7 @@ public function showForm()
 
         return view('booking.confirmation', [
             'booking' => $booking,
-            'pageTitle' => 'Booking Confirmation - Amazing Palace'
+            'pageTitle' => 'Booking Confirmation'
         ]);
     }
 
@@ -195,6 +197,10 @@ public function showForm()
         ]);
 
         if (!$booking->isUpcoming()) {
+            if (! $request->expectsJson()) {
+                return back()->with('error', 'Only upcoming bookings can be cancelled.');
+            }
+
             return response()->json([
                 'success' => false,
                 'message' => 'Only upcoming bookings can be cancelled.'
@@ -215,6 +221,11 @@ public function showForm()
             $this->emailService->sendCancellationNotification($booking, $request->reason);
 
             DB::commit();
+
+            if (! $request->expectsJson()) {
+                return redirect()->route('booking.index')
+                    ->with('status', 'Your booking has been cancelled.');
+            }
 
             return response()->json([
                 'success' => true,

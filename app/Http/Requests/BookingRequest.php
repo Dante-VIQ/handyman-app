@@ -15,6 +15,8 @@ class BookingRequest extends FormRequest
     public function rules()
     {
         return [
+            // Honeypot: hidden field that only bots fill in
+            'website' => 'prohibited',
             'type' => 'required|in:tour,assessment,virtual',
             'appointment_date' => 'required|date|after_or_equal:today',
             'appointment_time' => 'required|string',

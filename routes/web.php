@@ -59,7 +59,8 @@ Route::view('profile', 'profile')
 // Route::get('/all-services', ServiceCard::class);
 // Route::get('/all-about', AboutCard::class);
 Route::view('/qr', 'qr.simple')->name('qr');
-Route::post('/appointments', [AppointmentController::class, 'store'])->name('appointments.store');
+Route::post('/appointments', [AppointmentController::class, 'store'])
+    ->middleware('throttle:booking-submit')->name('appointments.store');
 // Route::post('/appointments/show', [AppointmentController::class, 'show'])->name('appointments.store');
 // });
 
@@ -69,11 +70,16 @@ Route::post('/appointments', [AppointmentController::class, 'store'])->name('app
 // Route::get('/booking/confirmation', [BookingController::class, 'showConfirmation'])->name('booking.confirmation');
 Route::name('booking.')->prefix('booking')->group(function () {
     Route::get('/', [BookingController::class, 'showForm'])->name('index');
-    Route::post('/check-availability', [BookingController::class, 'checkAvailability'])->name('checkAvailability');
-    Route::post('/submit', [BookingController::class, 'submitBooking'])->name('submit');
-    Route::get('/confirm/{booking}', [BookingController::class, 'showConfirmation'])->name('confirm');
-    Route::post('/{booking}/cancel', [BookingController::class, 'cancelBooking'])->name('cancel');
-    Route::post('/{booking}/reschedule', [BookingController::class, 'rescheduleBooking'])->name('reschedule');
+    Route::post('/check-availability', [BookingController::class, 'checkAvailability'])
+        ->middleware('throttle:booking-lookup')->name('checkAvailability');
+    Route::post('/submit', [BookingController::class, 'submitBooking'])
+        ->middleware('throttle:booking-submit')->name('submit');
+    // Customer links use an unguessable token, never the numeric id
+    Route::get('/confirm/{booking:public_token}', [BookingController::class, 'showConfirmation'])->name('confirm');
+    Route::post('/{booking:public_token}/cancel', [BookingController::class, 'cancelBooking'])
+        ->middleware('throttle:booking-manage')->name('cancel');
+    Route::post('/{booking:public_token}/reschedule', [BookingController::class, 'rescheduleBooking'])
+        ->middleware('throttle:booking-manage')->name('reschedule');
 });
 // Route::prefix('jobs')
 //     ->name('jobs.')
@@ -91,7 +97,7 @@ Route::name('booking.')->prefix('booking')->group(function () {
 
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index']);
 
-Route::middleware(['auth', 'role:master|engineer'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:master|engineer'])->group(function () {
     Route::get('/analysis', [AdminController::class, 'index'])->name('analysis');
     Route::get('/Admin/user/roles/index', [UserRoleController::class, 'index'])->name('admin.user.roles.index');
     Route::post('/Admin/roles/{user}', [UserRoleController::class, 'update'])->name('admin.roles.update');
@@ -166,12 +172,12 @@ Route::middleware(['auth', 'role:master|engineer'])->group(function () {
     // Route::get('/analysis', [AdminBookingController::class, 'dashboard'])->name('analysis');
 
     // Bookings management
+    Route::get('admin/bookings/export', [AdminBookingController::class, 'export'])->name('admin.bookings.export');
     Route::get('admin/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings.index');
     Route::get('admin/bookings/{booking}', [AdminBookingController::class, 'show'])->name('admin.bookings.show');
     Route::get('admin/bookings/{booking}/edit', [AdminBookingController::class, 'edit'])->name('admin.bookings.edit');
     Route::put('admin/bookings/{booking}', [AdminBookingController::class, 'update'])->name('admin.bookings.update');
     Route::delete('admin/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('admin.bookings.destroy');
-    Route::get('admin/bookings/export', [AdminBookingController::class, 'export'])->name('admin.bookings.export');
 
     // Route::prefix('admin')
     //     ->name('admin.')

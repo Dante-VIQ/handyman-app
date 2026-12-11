@@ -32,8 +32,8 @@ class BookingReminder extends Mailable
                         'booking' => $this->booking,
                         'details' => $this->reminderDetails,
                         'directions' => $this->directions,
-                        'cancelUrl' => route('booking.cancel', $this->booking),
-                        'rescheduleUrl' => route('booking.reschedule', $this->booking)
+                        'cancelUrl' => route('booking.confirm', $this->booking) . '#cancel',
+                        'rescheduleUrl' => route('booking.confirm', $this->booking)
                     ]);
     }
 

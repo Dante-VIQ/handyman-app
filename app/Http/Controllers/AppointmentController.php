@@ -31,6 +31,8 @@ public function store(Request $request)
 {
     // Validate flexible form input (support both forms)
     $validated = $request->validate([
+        // Honeypot: hidden field that only bots fill in
+        'website' => 'prohibited',
         'full_name' => 'nullable|string|max:255',
         'phone' => 'nullable|string|max:20',
         'city' => 'nullable|string|max:255',
