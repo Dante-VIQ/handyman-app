@@ -22,3 +22,8 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Personal data: never commit uploaded employee files
+/public/uploads/employee_documents/*
+!/public/uploads/employee_documents/.htaccess
+/public/uploads/employee_profiles/*

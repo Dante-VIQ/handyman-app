@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Employees;
 
 use Livewire\Component;
 use App\Models\Employee;
+use App\Models\EmployeeDocument;
 use Livewire\Features\SupportFileUploads\WithFileUploads;
 
 class Create extends Component
@@ -61,10 +62,12 @@ class Create extends Component
 
         if (!empty($this->documents)) {
             foreach ($this->documents as $doc) {
-                // Store documents in public folder too
-                $docPath = $doc->store('employee_documents', 'public_direct');
+                // Documents hold personal data: private disk, never public/
+                $docPath = $doc->store('employee_documents', EmployeeDocument::DISK);
                 $employee->documents()->create([
-                    'file_path' => 'uploads/' . $docPath,
+                    'file_path' => $docPath,
+                    'original_name' => $doc->getClientOriginalName(),
+                    'file_size' => $doc->getSize(),
                 ]);
             }
         }

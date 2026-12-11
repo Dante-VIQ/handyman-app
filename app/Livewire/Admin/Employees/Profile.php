@@ -109,11 +109,11 @@ class Profile extends Component
         ]);
 
         foreach ($this->newDocuments as $document) {
-            $path = $document->store('employee_documents', 'public_direct');
-            $filePath = 'uploads/' . $path;
+            // Documents hold personal data: private disk, never public/
+            $path = $document->store('employee_documents', EmployeeDocument::DISK);
 
             $this->employee->documents()->create([
-                'file_path' => $filePath,
+                'file_path' => $path,
                 'original_name' => $document->getClientOriginalName(),
                 'file_size' => $document->getSize(),
             ]);
@@ -128,12 +128,11 @@ class Profile extends Component
 
     public function deleteDocument($documentId)
     {
-        $document = EmployeeDocument::findOrFail($documentId);
+        // Only documents of the employee shown on this page may be deleted
+        $document = EmployeeDocument::where('employee_id', $this->employeeId)
+            ->findOrFail($documentId);
 
-        // Delete physical file
-        if ($document->file_path && file_exists(public_path($document->file_path))) {
-            unlink(public_path($document->file_path));
-        }
+        $document->deleteFile();
 
         $document->delete();
 
@@ -153,9 +152,7 @@ class Profile extends Component
 
         // Delete all documents
         foreach ($employee->documents as $document) {
-            if ($document->file_path && file_exists(public_path($document->file_path))) {
-                unlink(public_path($document->file_path));
-            }
+            $document->deleteFile();
             $document->delete();
         }
 
