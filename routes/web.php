@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\EmployeeDocumentController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\LicenseController;
 use App\Http\Controllers\RequestController;
@@ -121,6 +122,10 @@ Route::middleware(['auth', 'role:master|engineer'])->group(function () {
 
     // Employee Profile (view + edit inline)
     Route::get('admin/employees/{employee}', Profile::class)->name('admin.employees.profile');
+
+    // Employee documents are private: served only to master/engineer users
+    Route::get('admin/employees/documents/{document}', [EmployeeDocumentController::class, 'show'])
+        ->name('admin.employees.documents.show');
 
     Route::get('admin/employees', function () {
         return view('admin.employees');
