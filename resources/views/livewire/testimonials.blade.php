@@ -5,7 +5,7 @@
         <p class="inline-block border rounded-full py-2 px-4 mb-3">Testimonials</p>
         <h2 class="text-3xl font-bold text-gray-800">What Our Clients Say</h2>
         <p class="text-gray-600 mt-2 max-w-2xl mx-auto">
-            Hear from individuals and families who trust Ride Aide for their transportation needs
+            Hear from homeowners and property managers who trust {{ config('business.short_name') }} for repairs and remodeling
         </p>
     </div>
 

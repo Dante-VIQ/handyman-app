@@ -4,21 +4,21 @@
                 <div class="mb-8 md:mb-0">
                     <div class="flex items-center">
                         <div class="bg-white w-16 h-16 p-2 rounded-full flex mx-auto mr-3">
-                            <img src="{{ asset('images/logoo.png') }}" alt="Logo"
+                            <img src="{{ asset('images/logo.png') }}" alt="Logo"
                                 class="object-cover w-auto h-16 rounded-2xl mr-3 ">
                         </div>
                         <div>
-                            <h2 class="cormorant text-2xl font-bold text-white">Amazing Palace</h2>
-                            <p class="text-xs font-semibold text-gold tracking-widest">ADULT FAMILY HOME</p>
+                            <h2 class="cormorant text-2xl font-bold text-white">{{ config('business.short_name') }}</h2>
+                            <p class="text-xs font-semibold text-gold tracking-widest">HANDYMAN &amp; HOME REPAIR</p>
                         </div>
                     </div>
                     <p class="text-gray-400 mt-4 max-w-md">
-                        Providing exceptional adult care services in Auburn with compassion, expertise, and dignity.
+                        Reliable handyman, remodeling and repair services across Western Washington.
                     </p>
                 </div>
 
                 <div class="text-center md:text-right">
-                    <p class="text-gray-400 mb-4">&copy; 2026 Amazing Palace Adult Family Home. All rights reserved.</p>
+                    <p class="text-gray-400 mb-4">&copy; {{ date('Y') }} {{ config('business.name') }}. All rights reserved.</p>
                     {{-- <div class="flex space-x-4 justify-center md:justify-end">
                         <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-gold transition">
                             <i class="fab fa-facebook-f text-white"></i>

@@ -4,10 +4,10 @@
         <div class="relative container mx-auto px-4 text-center bottom-0">
             <div class="max-w-3xl mx-auto py-4">
                 <h1 class="cormorant text-3xl md:text-5xl font-bold mb-6">
-                    AFH in a serene environment in <span class="text-gold">Auburn Washington</span>
+                    Handyman and remodeling in <span class="text-gold">Western Washington</span>
                 </h1>
                 <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-light">
-                    Experience compassionate care in a safe and peaceful environment at Amazing Palace  Adult Family Home
+                    Reliable repairs, remodeling and installations from {{ config('business.short_name') }}
                 </p>
                 <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
                     <a href="tel:+12064889285"

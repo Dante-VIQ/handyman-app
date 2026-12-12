@@ -260,11 +260,9 @@ class LocalCalendarService implements CalendarServiceInterface
         $description .= "Email: {$booking->email}\n";
         $description .= "Type: {$booking->type_label}\n";
         $description .= "Duration: {$booking->duration} minutes\n";
-        $description .= "Attendees: {$booking->attendees}\n";
 
-        if ($booking->resident_name) {
-            $description .= "Resident: {$booking->resident_name}\n";
-        }
+        $description .= "Address: {$booking->full_address}\n";
+        $description .= "Job: {$booking->job_description}\n";
 
         if ($booking->special_requests) {
             $description .= "Requests: {$booking->special_requests}\n";

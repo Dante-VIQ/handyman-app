@@ -21,11 +21,11 @@
                 <!-- Logo -->
                 <div class="flex items-center space-x-3">
                     <div class="bg-blue-700 text-white w-12 h-12 rounded-lg flex items-center justify-center">
-                        <img src="{{ asset('images/ride-logo.PNG') }}" alt="Logo" class="block h-12 w-auto" />
+                        <img src="{{ asset('images/logo.png') }}" alt="Logo" class="block h-12 w-auto" />
                     </div>
                     <div>
-                        <h1 class="font-heading text-2xl font-bold text-blue-900">Ride Aide LLC</h1>
-                        <p class="text-sm text-gray-600">Professional ADA Transportation</p>
+                        <h1 class="font-heading text-2xl font-bold text-blue-900">{{ config('business.name') }}</h1>
+                        <p class="text-sm text-gray-600">Handyman &amp; home repair</p>
                     </div>
                 </div>
 

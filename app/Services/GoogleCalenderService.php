@@ -30,7 +30,7 @@ class GoogleCalendarService implements CalendarServiceInterface
     {
         try {
             $this->client = new Client();
-            $this->client->setApplicationName('Amazing Palace Booking System');
+            $this->client->setApplicationName(config('business.short_name') . ' Booking System');
             $this->client->setAuthConfig(config('services.google.credentials'));
             $this->client->addScope(Calendar::CALENDAR);
 
@@ -237,7 +237,7 @@ class GoogleCalendarService implements CalendarServiceInterface
         $endDateTime->setTimeZone($this->timezone);
 
         $event = new Event();
-        $event->setSummary("Amazing Palace: {$booking->type_label} - {$booking->full_name}");
+        $event->setSummary(config('business.short_name') . ": {$booking->type_label} - {$booking->full_name}");
 
         $description = $this->generateEventDescription($booking);
         $event->setDescription($description);
@@ -252,7 +252,7 @@ class GoogleCalendarService implements CalendarServiceInterface
         }
 
         // Add location
-        $event->setLocation('123 Luxury Lane, Seattle, WA 98101');
+        $event->setLocation($booking->full_address);
 
         // Add conference data for virtual tours
         if ($booking->type === 'virtual') {
@@ -283,7 +283,7 @@ class GoogleCalendarService implements CalendarServiceInterface
 
     private function generateEventDescription(Booking $booking): string
     {
-        $description = "Amazing Palace Adult Family Home\n";
+        $description = config('business.name') . "\n";
         $description .= "Booking Type: {$booking->type_label}\n";
         $description .= "Booking #: {$booking->booking_number}\n\n";
 
@@ -291,13 +291,11 @@ class GoogleCalendarService implements CalendarServiceInterface
         $description .= "Name: {$booking->full_name}\n";
         $description .= "Phone: {$booking->phone}\n";
         $description .= "Email: {$booking->email}\n";
-        $description .= "Relationship: {$booking->relationship}\n";
 
-        if ($booking->resident_name) {
-            $description .= "Resident: {$booking->resident_name}\n";
-        }
+        $description .= "Address: {$booking->full_address}\n";
+        $description .= "Job: {$booking->job_description}\n";
 
-        $description .= "Attendees: {$booking->attendees}\n\n";
+        $description .= "\n";
 
         if ($booking->special_requests) {
             $description .= "Special Requests:\n{$booking->special_requests}\n\n";
@@ -339,7 +337,7 @@ class GoogleCalendarService implements CalendarServiceInterface
             if (filter_var($adminEmail, FILTER_VALIDATE_EMAIL)) {
                 $attendees[] = [
                     'email' => $adminEmail,
-                    'displayName' => 'Amazing Palace Admin',
+                    'displayName' => config('business.short_name') . ' Admin',
                     'responseStatus' => 'accepted'
                 ];
             }
