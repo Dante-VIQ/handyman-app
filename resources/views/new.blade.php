@@ -3,12 +3,11 @@
     <div>
         <span
             class="bg-amber-100 text-amber-800 text-sm font-semibold px-4 py-1.5 rounded-full inline-flex items-center gap-1"><i
-                class="fas fa-star text-amber-500 text-xs"></i> Remote • same‑day service</span>
+                class="fas fa-star text-amber-500 text-xs"></i> Local handyman • Kent, WA</span>
         <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight mt-6">Skilled hands,
-            <br><span class="text-amber-600">honest work</span> — for your home
+            <br><span class="text-amber-600">honest work</span> — handyman in Kent, WA
         </h1>
-        <p class="text-lg text-gray-600 mt-4 max-w-lg">GB Handyman brings years of experience, a toolbox full of
-            solutions, and a smile. From leaky faucets to full room renovations — we fix it right.</p>
+        <p class="text-lg text-gray-600 mt-4 max-w-lg">Your local Kent, WA handyman for home repair, drywall repair, door repair, TV mounting and bathroom remodeling. From leaky faucets to full room renovations — we fix it right.</p>
         <div class="flex flex-wrap gap-4 mt-8">
             <!-- Large Primary Button -->
             <a href="#contact"
@@ -49,7 +48,7 @@
     <div class="text-center max-w-2xl mx-auto">
         <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i
                 class="fas fa-toolbox mr-1"></i> what we do</span>
-        <h2 class="text-4xl font-bold mt-4 text-gray-900">Professional handyman services – no job too small</h2>
+        <h2 class="text-4xl font-bold mt-4 text-gray-900">Handyman services in Kent, WA – no job too small</h2>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
         <!-- service card 1 - General repairs -->
@@ -92,7 +91,7 @@
                     <i class="fas fa-shower"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2 text-white">Plumbing & leaks</h3>
-                <p class="text-gray-100/90">Dripping taps, clogged drains, toilet repairs, and washing machine
+                <p class="text-gray-100/90">Dripping faucets, clogged drains, toilet repairs, and washing machine
                     installation.</p>
                 {{-- <span
                     class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from
@@ -116,7 +115,7 @@
                     <i class="fas fa-bolt"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2 text-white">Electrical basics</h3>
-                <p class="text-gray-100/90">Light fittings, socket changes, fuse board trips, and smart home installs
+                <p class="text-gray-100/90">Light fixtures, outlet changes, tripped breakers, and smart home installs
                     (certified).</p>
                 {{-- <span
                     class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from
@@ -124,7 +123,7 @@
             </div>
         </div>
 
-        <!-- service card 4 - Painting & decorating -->
+        <!-- service card 4 - Painting & finishing -->
         <div
             class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
             <!-- Background Image with Dark Overlay -->
@@ -139,7 +138,7 @@
                     class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                     <i class="fas fa-paint-roller"></i>
                 </div>
-                <h3 class="text-xl font-bold mb-2 text-white">Painting & decorating</h3>
+                <h3 class="text-xl font-bold mb-2 text-white">Painting & finishing</h3>
                 <p class="text-gray-100/90">Interior painting, wallpaper removal, touch‑ups – crisp finishes guaranteed.
                 </p>
                 {{-- <span
@@ -164,7 +163,7 @@
                     <i class="fas fa-wood"></i>
                 </div>
                 <h3 class="text-xl font-bold mb-2 text-white">Carpentry & shelving</h3>
-                <p class="text-gray-100/90">Fitted shelves, skirting boards, door hanging, garden deck repairs.</p>
+                <p class="text-gray-100/90">Installed shelves, baseboards, door hanging, yard deck repairs.</p>
                 {{-- <span
                     class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from
                     £60</span> --}}
@@ -209,7 +208,7 @@
             <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i
                     class="fas fa-medal mr-1"></i> about GB Handyman</span>
             <h2 class="text-4xl font-bold mt-4 text-gray-900">Third‑generation craft, modern convenience</h2>
-            <p class="text-gray-600 text-lg mt-4">Founded in Manchester by Grace Baxter, GB Handyman combines
+            <p class="text-gray-600 text-lg mt-4">Based in Kent, WA, GB Handyman combines
                 old‑school quality with the ease of online booking. We’re a small, reliable team that actually
                 shows up – and cleans up.</p>
             <div class="mt-8 space-y-5">
@@ -218,7 +217,7 @@
                             class="fas fa-user-tie text-sm"></i></span>
                     <div>
                         <h4 class="font-bold">Fully vetted & insured</h4>
-                        <p class="text-gray-500">All work covered by £5M public liability insurance.</p>
+                        <p class="text-gray-500">Insurance details are available on request.</p>
                     </div>
                 </div>
                 <div class="flex gap-4"><span
@@ -226,7 +225,7 @@
                             class="fas fa-mobile-alt"></i></span>
                     <div>
                         <h4 class="font-bold">Instant digital quote</h4>
-                        <p class="text-gray-500">Snap a photo, get a fixed price – no hidden fees.</p>
+                        <p class="text-gray-500">Snap a photo, book a free estimate – no obligation.</p>
                     </div>
                 </div>
                 <div class="flex gap-4"><span
@@ -243,8 +242,8 @@
             <img src="/images/paint.jpg"
                 class="rounded-2xl shadow-xl row-span-2 object-cover h-[50vh] w-full mx-auto mt-8"
                 alt="handyman at work">
-            <img src="/images/clean.jpg" class="rounded-2xl shadow-lg object-cover w-full h-48" alt="tools">
-            <img src="/images/capenter.jpg" class="rounded-2xl shadow-lg object-cover w-full h-48" alt="customer">
+            <img src="/images/clean.jpg" class="rounded-2xl shadow-lg object-cover w-full h-48" alt="Handyman tools and finished home repair work in Kent, WA">
+            <img src="/images/capenter.jpg" class="rounded-2xl shadow-lg object-cover w-full h-48" alt="Local carpenter doing home repair and carpentry work">
         </div>
     </div>
 </section>
@@ -338,19 +337,19 @@
         </div>
         <div id="contact" class="bg-white p-8 rounded-3xl shadow-2xl">
             <h3 class="text-2xl font-bold mb-4">Request a callback</h3>
-            <form class="space-y-5">
-                <div><input type="text" placeholder="Your name *"
+            <form class="space-y-5" action="{{ route('booking.index') }}" method="get">
+                <div><input type="text" name="first_name" required maxlength="100" placeholder="Your name *"
                         class="w-full border border-gray-200 rounded-xl p-4 focus:outline-amber-400"></div>
-                <div><input type="tel" placeholder="Phone number *"
+                <div><input type="tel" name="phone" required maxlength="30" placeholder="Phone number *"
                         class="w-full border border-gray-200 rounded-xl p-4 focus:outline-amber-400"></div>
                 <div>
-                    <textarea rows="3" placeholder="What needs fixing?"
+                    <textarea rows="3" name="job_description" maxlength="1000" placeholder="What needs fixing?"
                         class="w-full border border-gray-200 rounded-xl p-4 focus:outline-amber-400"></textarea>
                 </div>
                 <button
                     class="bg-red-500 hover:bg-amber-600 w-full text-white font-bold py-4 rounded-xl shadow-lg text-lg transition-all">Get
                     free estimate <i class="fas fa-paper-plane ml-2"></i></button>
-                <p class="text-xs text-gray-400 text-center">We'll text or call back – no spam</p>
+                <p class="text-xs text-gray-400 text-center">Next, pick a time that suits you – no spam</p>
             </form>
         </div>
     </div>

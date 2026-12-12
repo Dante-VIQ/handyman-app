@@ -128,3 +128,36 @@ it('includes sameAs links when profiles are configured', function () {
 
     expect(get('/')->getContent())->toContain('"sameAs":["https://www.facebook.com/example"]');
 });
+
+it('301-redirects legacy URLs to their replacements', function () {
+    get('/all-about')->assertRedirect('/about')->assertStatus(301);
+    get('/all-services')->assertRedirect('/services')->assertStatus(301);
+    get('/facility')->assertRedirect('/contact')->assertStatus(301);
+});
+
+it('serves the new door repair and TV mounting pages with a cost FAQ', function () {
+    get('/services/door-repair')->assertOk()->assertSee('Door installation and repair');
+    get('/services/tv-mounting')->assertOk()->assertSee('cost in Kent, WA', false);
+});
+
+it('targets US English and the Kent WA market', function () {
+    $html = get('/')->assertOk()->getContent();
+
+    expect($html)->toContain('<html lang="en-US">')
+        ->and($html)->toContain('hreflang="en-us"')
+        ->and($html)->toContain('Kent, WA')
+        ->and($html)->not->toContain('£')
+        ->and($html)->not->toContain('Manchester');
+});
+
+it('has no UK-only claims on the public pages', function () {
+    foreach (['/about', '/services', '/service-area', '/contact', '/gallery'] as $path) {
+        $html = get($path)->assertOk()->getContent();
+        expect($html)->not->toContain('£')->not->toContain('Checkatrade')->not->toContain('neighbour');
+    }
+});
+
+it('prefills the booking form from the homepage callback form', function () {
+    get('/booking?first_name=Sam&phone=2065550100&job_description=Door')
+        ->assertOk()->assertSee('value="Sam"', false)->assertSee('Door');
+});

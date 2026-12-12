@@ -14,6 +14,25 @@ return [
         'ai-train' => env('SEO_SIGNAL_AI_TRAIN', false),
     ],
 
+    /*
+     | Keyword map (research notes, not output). Volumes are US monthly searches
+     | reported by a Google Keyword Planner export published by marketkeep.com
+     | (checked 2026-12); treat as relative size, not local volume.
+     | The site targets "<service> + Kent/King County WA" by page:
+     |  /                    handyman Kent WA, handyman services, home repair services, local handyman
+     |  /services            handyman services, home repair services, home maintenance services
+     |  /services/general-repair   handyman and home repair, home maintenance services
+     |  /services/drywall-painting drywall repair (drywall repairman near me 22,200), handyman painting services
+     |  /services/door-repair      door repair / door repairman near me (8,100)
+     |  /services/tv-mounting      TV mounting, shelf installation, furniture assembly
+     |  /services/bathroom         bathroom remodeling, grout repair, vanity install
+     |  /services/flooring         laminate / vinyl plank flooring installation
+     |  /services/plumbing         faucet repair, toilet repair (handyman plumbing service 480)
+     |  /services/electrical       ceiling fan installation (390), light fixture and outlet replacement
+     |  /areas/{city}              handyman {city} WA (indexed only with real local content)
+     | Head terms: "handyman near me" 110,000, "handyman services" 49,500,
+     | "handyman services near me" 22,200, "local handyman" 6,600.
+     */
     'mcp_version' => '1.0.0',
 
     // Allow AI assistants and AI search to read the public pages.

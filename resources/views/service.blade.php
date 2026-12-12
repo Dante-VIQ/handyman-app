@@ -7,7 +7,7 @@
             <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
                 <div class="max-w-3xl">
                     <span class="bg-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold inline-flex items-center gap-1"><i class="fas fa-map-marked-alt"></i> We come to you</span>
-                    <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">Serving your <span class="text-amber-600">neighbourhood</span> & beyond</h1>
+                    <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">Serving your <span class="text-amber-600">neighborhood</span> & beyond</h1>
                     <p class="text-xl text-gray-600 mt-6 max-w-2xl">Based near <strong class="text-gray-900">6249 S 242nd Place, Bldg 8 Apt 203</strong>, we're right in your community. Fast response, friendly service, and no travel fees within our core area.</p>
                     <div class="flex flex-wrap gap-4 mt-10">
                         <a href="#check-coverage" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-amber-200/50 transition-all duration-300 ring-2 ring-amber-300/50 ring-offset-2 ring-offset-white hover:ring-amber-400 hover:shadow-xl transform hover:scale-[1.02]"><i class="fas fa-location-arrow"></i> Check your address</a>
@@ -77,7 +77,7 @@
             <div class="text-center max-w-2xl mx-auto">
                 <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-location-dot mr-1"></i> Where we go</span>
                 <h2 class="text-4xl font-bold mt-4 text-gray-900">Service areas near 242nd Place</h2>
-                <p class="text-gray-600 text-lg mt-3">We're local and we cover all these neighbourhoods – usually with same/next-day availability.</p>
+                <p class="text-gray-600 text-lg mt-3">We're local and we cover all these neighborhoods – usually with same/next-day availability.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8 mt-16">
@@ -126,7 +126,7 @@
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <div>
                         <h3 class="text-3xl font-bold text-gray-900">Quick coverage check</h3>
-                        <p class="text-gray-600 mt-3 text-lg">Enter your postcode/zip and we'll tell you if you're in our core zone – and when we can arrive.</p>
+                        <p class="text-gray-600 mt-3 text-lg">Enter your ZIP code and we'll tell you if you're in our core zone – and when we can arrive.</p>
                         <div class="mt-8 flex flex-col sm:flex-row gap-3">
                             <input type="text" placeholder="e.g. 98042 or 6249 S 242nd Pl" class="flex-1 px-6 py-4 rounded-2xl border-2 border-white focus:border-amber-400 outline-none shadow-lg">
                             <button class="bg-red-500 hover:bg-amber-600 text-gray-900 font-bold px-8 py-4 rounded-2xl shadow-lg transition-all flex items-center gap-2 justify-center"><i class="fas fa-search"></i> Check</button>
@@ -143,10 +143,10 @@
                         </div>
                         <div class="border-t border-gray-100 my-6"></div>
                         <div class="flex items-center gap-4">
-                            <i class="fas fa-pound-sign text-4xl text-amber-500"></i>
+                            <i class="fas fa-dollar-sign text-4xl text-amber-500"></i>
                             <div>
                                 <span class="font-bold text-xl">Travel fees?</span>
-                                <p class="text-gray-500">Core = £0 • Standard = £15 • Extended = quote</p>
+                                <p class="text-gray-500">Any travel charge is confirmed at your free estimate</p>
                             </div>
                         </div>
                     </div>
@@ -157,13 +157,13 @@
         <!-- ===== LOCAL TESTIMONIALS ===== -->
         {{-- <section class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
             <div class="text-center">
-                <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-star mr-1"></i> Neighbours love us</span>
+                <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-star mr-1"></i> Neighbors love us</span>
                 <h2 class="text-4xl font-bold mt-4 text-gray-900">Reviews from near 242nd Place</h2>
             </div>
             <div class="grid md:grid-cols-3 gap-8 mt-16">
                 <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
                     <div class="flex text-amber-400 text-lg">★★★★★</div>
-                    <p class="text-gray-700 mt-3 italic">“Live in Building 8! Grace fixed my kitchen tap within 2 hours of calling. So handy having GB right nearby.”</p>
+                    <p class="text-gray-700 mt-3 italic">“Live in Building 8! Grace fixed my kitchen faucet within 2 hours of calling. So handy having GB right nearby.”</p>
                     <div class="flex items-center gap-3 mt-6"><div class="w-12 h-12 bg-amber-200 rounded-full flex items-center justify-center text-amber-700 font-bold text-xl">DS</div><div><span class="font-bold">David S.</span><span class="text-gray-400 text-sm block">Bldg 8, Apt 105</span></div></div>
                 </div>
                 <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">

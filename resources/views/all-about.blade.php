@@ -1,13 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'About GB Handyman Solutions | Family-Owned Handyman in Kent, WA Since 2012')
-@section('meta_title', 'About Us | Family Handyman Service in Kent, Auburn & Seattle')
-@section('meta_description',
-    '👨‍🔧 Learn about GB Handyman Solutions - family-owned and operated since 2012. Meet Glen,
-    see our story, and discover why hundreds of homeowners trust us with their projects.')
-@section('meta_keywords',
-    'about handyman, family handyman, handyman story, local handyman Kent WA, experienced
-    handyman')
+@section('title', 'About GB Handyman | Local Handyman in Kent, WA')
+@section('meta_description', 'Meet GB Handyman Solutions, a local Kent, WA handyman service for home repair, remodeling and maintenance across King and Pierce County.')
+
 @section('canonical', route('all-about'))
 
 @push('schema')

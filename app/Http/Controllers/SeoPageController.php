@@ -9,6 +9,12 @@ class SeoPageController extends Controller
         $service = config("services_catalog.$slug");
         abort_unless($service, 404);
 
+        // Cost is the most common question; answered without inventing prices.
+        $service['faqs'][] = [
+            'How much does ' . mb_strtolower($service['name']) . ' cost in Kent, WA?',
+            'It depends on the size and details of the job, so we give you a free estimate before any work starts. Book online or call ' . config('business.phone') . '.',
+        ];
+
         return view('seo.service', ['slug' => $slug, 'service' => $service]);
     }
 

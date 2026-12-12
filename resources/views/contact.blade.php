@@ -1,11 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Contact GB Handyman Solutions | Free Estimates in Kent, Auburn, Seattle WA')
-@section('meta_title', 'Contact Us | Handyman Services in Kent, Auburn, Seattle & Beyond')
-@section('meta_description', '📞 Contact GB Handyman Solutions for free estimates. Call 202-460-1753, email
-    gbhandymanllc@yahoo.com, or visit our Kent base. Serving 20+ cities across Western Washington.')
-@section('meta_keywords', 'contact handyman, handyman phone number, handyman Kent WA, free estimate handyman, handyman
-    near me, local handyman')
+@section('title', 'Contact a Kent, WA Handyman | Free Estimates | GB Handyman')
+@section('meta_description', 'Call or book online for a free handyman estimate in Kent and Western Washington. Home repair, drywall, bathroom, flooring and painting.')
+
 @section('canonical', route('contact'))
 @push('schema')
     @include('partials.schema-breadcrumb', ['crumbs' => ['Home' => url('/'), 'Contact' => route('contact')]])

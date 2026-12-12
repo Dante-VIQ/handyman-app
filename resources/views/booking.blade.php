@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Book a Handyman in Kent, WA | GB Handyman Solutions')
-@section('meta_title', 'Book a Handyman | Free Estimates in Kent, Auburn, Seattle & Western Washington')
-@section('meta_description', 'Book a free estimate or repair visit online. Pick a date and arrival window, tell us about the job and add photos. Serving Kent, Auburn, Seattle, Tacoma and Western Washington.')
+@section('title', 'Book a Handyman in Kent, WA | Free Estimate Online | GB Handyman')
+@section('meta_description', 'Book a handyman visit online in Kent and Western Washington. Choose an arrival window for a free estimate, home repair, drywall, bathroom, flooring or painting.')
+
 @section('canonical', route('booking.index'))
 
 @section('content')
@@ -11,7 +11,7 @@
 @endphp
 <section class="bg-gray-50 py-12">
     <div class="mx-auto max-w-3xl px-4">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Book a handyman visit</h1>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Book a handyman visit in Kent, WA</h1>
         <p class="text-gray-600 mb-8">
             Tell us about the job and choose an arrival window. We confirm within one business day.
             Prefer to talk? Call <a class="text-blue-700 font-semibold" href="tel:{{ config('business.phone_e164') }}">{{ config('business.phone') }}</a>.
@@ -54,7 +54,7 @@
                 <label for="job_description" class="block text-sm font-medium text-gray-700 mt-4 mb-1">Describe the job</label>
                 <textarea id="job_description" name="job_description" rows="4" required minlength="10" maxlength="2000"
                     placeholder="What needs fixing or installing? Rooms, sizes, materials, anything we should know."
-                    class="{{ $field }}">{{ old('job_description') }}</textarea>
+                    class="{{ $field }}">{{ old('job_description', request('job_description')) }}</textarea>
 
                 <label for="photos" class="block text-sm font-medium text-gray-700 mt-4 mb-1">
                     Photos (optional, up to {{ $maxPhotos }}, JPG/PNG/WebP, 5 MB each)
@@ -100,7 +100,7 @@
                     <div>
                         <label for="first_name" class="block text-sm font-medium text-gray-700 mb-1">First name</label>
                         <input id="first_name" name="first_name" type="text" required maxlength="50" autocomplete="given-name"
-                            value="{{ old('first_name') }}" class="{{ $field }}">
+                            value="{{ old('first_name', request('first_name')) }}" class="{{ $field }}">
                     </div>
                     <div>
                         <label for="last_name" class="block text-sm font-medium text-gray-700 mb-1">Last name</label>
@@ -115,7 +115,7 @@
                     <div>
                         <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
                         <input id="phone" name="phone" type="tel" required autocomplete="tel"
-                            value="{{ old('phone') }}" class="{{ $field }}">
+                            value="{{ old('phone', request('phone')) }}" class="{{ $field }}">
                     </div>
                 </div>
             </fieldset>

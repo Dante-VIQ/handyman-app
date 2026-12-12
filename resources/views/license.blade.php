@@ -13,7 +13,7 @@
                 <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">See the <span
                         class="text-amber-600">difference</span> we make</h1>
                 <p class="text-xl text-gray-600 mt-6 max-w-2xl">From small repairs to full transformations – browse
-                    photos of our recent work around your neighbourhood.</p>
+                    photos of our recent work around your neighborhood.</p>
                 <div class="flex flex-wrap gap-4 mt-10">
                     <a href="#gallery-grid"
                         class="bg-gradient-to-r from-red-500 to-red-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-amber-200/50 transition-all duration-300 ring-2 ring-amber-300/50 ring-offset-2 ring-offset-white hover:ring-amber-400 hover:shadow-xl transform hover:scale-[1.02]"><i
@@ -95,29 +95,29 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div class="grid grid-cols-2 h-32">
-                        <img src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
-                        <img src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
+                        <img alt="Before photo of a home repair or remodeling project" src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
+                        <img alt="After photo of a completed home repair or remodeling project" src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
                     </div>
                     <p class="p-3 font-semibold text-center">Fence repair</p>
                 </div>
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div class="grid grid-cols-2 h-32">
-                        <img src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
-                        <img src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
+                        <img alt="Before photo of a home repair or remodeling project" src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
+                        <img alt="After photo of a completed home repair or remodeling project" src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
                     </div>
                     <p class="p-3 font-semibold text-center">Cabinet doors</p>
                 </div>
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div class="grid grid-cols-2 h-32">
-                        <img src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
-                        <img src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
+                        <img alt="Before photo of a home repair or remodeling project" src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
+                        <img alt="After photo of a completed home repair or remodeling project" src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
                     </div>
                     <p class="p-3 font-semibold text-center">Deck staining</p>
                 </div>
                 <div class="bg-white rounded-2xl shadow-md overflow-hidden">
                     <div class="grid grid-cols-2 h-32">
-                        <img src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
-                        <img src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
+                        <img alt="Before photo of a home repair or remodeling project" src="https://placehold.co/300x300/999/666?text=Before" class="w-full h-full object-cover">
+                        <img alt="After photo of a completed home repair or remodeling project" src="https://placehold.co/300x300/CCC/333?text=After" class="w-full h-full object-cover">
                     </div>
                     <p class="p-3 font-semibold text-center">Lighting upgrade</p>
                 </div>

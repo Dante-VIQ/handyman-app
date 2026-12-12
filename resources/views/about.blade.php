@@ -7,8 +7,8 @@
             <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
                 <div class="max-w-3xl">
                     <span class="bg-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold inline-flex items-center gap-1"><i class="fas fa-hand-holding-heart"></i> Our story</span>
-                    <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">More than a <span class="text-amber-600">handyman</span> – we’re neighbours</h1>
-                    <p class="text-xl text-gray-600 mt-6 max-w-2xl">Third‑generation craft, modern convenience. Based in Manchester, we’ve been fixing, building, and caring for local homes since 2012.</p>
+                    <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">More than a <span class="text-amber-600">handyman</span> – we’re neighbors</h1>
+                    <p class="text-xl text-gray-600 mt-6 max-w-2xl">Third‑generation craft, modern convenience. Based in Kent, WA, we’ve been fixing, building, and caring for local homes since 2012.</p>
                     <div class="flex flex-wrap gap-4 mt-10">
                         <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md px-6 py-3 flex items-center gap-3"><i class="fas fa-users text-amber-500 text-2xl"></i><span><strong class="text-2xl">15+</strong> <span class="text-gray-500">skilled pros</span></span></div>
                         <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-md px-6 py-3 flex items-center gap-3"><i class="fas fa-calendar-check text-amber-500 text-2xl"></i><span><strong class="text-2xl">5k+</strong> <span class="text-gray-500">jobs completed</span></span></div>
@@ -36,9 +36,9 @@
                 <p class="text-gray-600 text-lg mt-4">Today we're a team of 15 multi‑skilled tradespeople, all local, all vetted, and all obsessed with leaving customers 100% happy.</p>
                 <div class="flex items-center gap-6 mt-8">
                     <div class="flex -space-x-3">
-                        <img src="https://placehold.co/50x50/CCBBAA/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
-                        <img src="https://placehold.co/50x50/BBAACC/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
-                        <img src="https://placehold.co/50x50/AABBCC/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
+                        <img alt="GB Handyman team member" src="https://placehold.co/50x50/CCBBAA/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
+                        <img alt="GB Handyman team member" src="https://placehold.co/50x50/BBAACC/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
+                        <img alt="GB Handyman team member" src="https://placehold.co/50x50/AABBCC/654321?text=👤" class="w-12 h-12 rounded-full border-4 border-white shadow-md">
                     </div>
                     <span class="text-gray-500 font-medium">+12 friendly experts</span>
                 </div>
@@ -50,7 +50,7 @@
             <div class="max-w-7xl mx-auto px-5 sm:px-8">
                 <div class="text-center max-w-2xl mx-auto">
                     <span class="bg-amber-100 text-amber-700 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-timeline"></i> Our journey</span>
-                    <h2 class="text-4xl font-bold mt-4 text-gray-900">From a van to a Manchester staple</h2>
+                    <h2 class="text-4xl font-bold mt-4 text-gray-900">From a van to a Kent staple</h2>
                 </div>
                 <div class="mt-16 relative flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                     <!-- timeline line (hidden on mobile) -->
@@ -99,8 +99,6 @@
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <img src="https://placehold.co/500x500/CFC5B6/352d22?text=van+%26+team" class="rounded-2xl shadow-xl col-span-2 object-cover w-full h-64" alt="GB Handyman van">
-                    <img src="https://placehold.co/500x300/B9AA99/241f18?text=tools" class="rounded-2xl shadow-lg object-cover w-full h-36" alt="tools">
-                    <img src="https://placehold.co/500x300/CCC2B3/3f3327?text=certified" class="rounded-2xl shadow-lg object-cover w-full h-36" alt="certification badge">
                 </div>
             </div>
         </section>
@@ -128,8 +126,8 @@
                     <div class="bg-amber-50/70 rounded-3xl p-6 text-center hover-card transition-all">
                         <div class="w-28 h-28 bg-amber-200 rounded-full mx-auto flex items-center justify-center text-5xl font-bold text-amber-700 border-4 border-white shadow-md">L</div>
                         <h3 class="font-bold text-xl mt-4">Leila Rahman</h3>
-                        <p class="text-amber-600 text-sm">Painting & decorating</p>
-                        <p class="text-gray-500 text-sm mt-2">Colour consultant, perfectionist, leaves walls flawless.</p>
+                        <p class="text-amber-600 text-sm">Painting & finishing</p>
+                        <p class="text-gray-500 text-sm mt-2">Color consultant, perfectionist, leaves walls flawless.</p>
                     </div>
                     <div class="bg-amber-50/70 rounded-3xl p-6 text-center hover-card transition-all">
                         <div class="w-28 h-28 bg-amber-200 rounded-full mx-auto flex items-center justify-center text-5xl font-bold text-amber-700 border-4 border-white shadow-md">J</div>
@@ -147,16 +145,15 @@
             <div class="bg-amber-50 rounded-4xl p-10 md:p-16 border border-amber-200 shadow-inner">
                 <div class="grid md:grid-cols-2 gap-10 items-center">
                     <div>
-                        <h3 class="text-3xl font-bold text-gray-900">Proudly local, proudly certified</h3>
-                        <p class="text-gray-600 mt-3">GB Handyman is fully insured (public liability up to £5M), Checkatrade‑approved, and members of the Federation of Master Builders.</p>
+                        <h3 class="text-3xl font-bold text-gray-900">Proudly local</h3>
+                        <p class="text-gray-600 mt-3">GB Handyman is a local, Washington-based handyman service. Ask us about licensing and insurance when you book.</p>
                         <div class="flex flex-wrap gap-6 mt-6">
-                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-shield-alt text-amber-500 text-xl"></i> £5M cover</span>
-                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-check-circle text-amber-500 text-xl"></i> Checkatrade</span>
-                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-trophy text-amber-500 text-xl"></i> FMB member</span>
+                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-shield-alt text-amber-500 text-xl"></i> Free estimates</span>
+                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-check-circle text-amber-500 text-xl"></i> Online booking</span>
+                            <span class="bg-white px-5 py-3 rounded-2xl shadow-sm flex items-center gap-2"><i class="fas fa-trophy text-amber-500 text-xl"></i> Kent, WA</span>
                         </div>
                     </div>
                     <div class="flex justify-center md:justify-end">
-                        <img src="https://placehold.co/500x300/CCC/666?text=accreditation+logos" class="rounded-2xl shadow-lg max-w-full h-auto" alt="accreditation badges">
                     </div>
                 </div>
             </div>

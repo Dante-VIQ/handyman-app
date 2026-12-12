@@ -1,12 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Handyman Services in Kent WA | Bathroom Remodeling, Flooring, Plumbing')
-@section('meta_description',
-    '🔨 Professional handyman services across Western Washington: bathroom remodeling, flooring
-    installation, drywall repair, painting, plumbing, electrical. Free estimates!')
-@section('meta_keywords',
-    'handyman services, bathroom remodeling Kent, flooring installation Auburn, drywall repair
-    Seattle, plumbing Tacoma, electrical Olympia')
+@section('title', 'Handyman Services in Kent, WA | Repair & Remodeling | GB Handyman')
+@section('meta_description', 'Home repair services in Kent and Western Washington: drywall repair, door repair, TV mounting, faucet and toilet repair, bathroom remodeling, flooring and painting. Free estimates.')
+
 @section('canonical', route('all-services'))
 @push('schema')
     <script type="application/ld+json">

@@ -181,11 +181,11 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div class="border-r border-gray-100 pr-4">
                         <p class="font-bold text-gray-900">Mon - Fri</p>
-                        <p class="text-amber-600 text-xl font-bold">8am - 8pm</p>
+                        <p class="text-amber-600 text-xl font-bold">{{ \Carbon\Carbon::createFromFormat('H:i', config('booking.slots.1.0'))->format('ga') }} - {{ \Carbon\Carbon::createFromFormat('H:i', last(config('booking.slots.1')))->addMinutes((int) config('booking.window_minutes'))->format('ga') }}</p>
                     </div>
                     <div class="pl-4">
                         <p class="font-bold text-gray-900">Saturday</p>
-                        <p class="text-amber-600 text-xl font-bold">9am - 5pm</p>
+                        <p class="text-amber-600 text-xl font-bold">{{ \Carbon\Carbon::createFromFormat('H:i', config('booking.slots.6.0'))->format('ga') }} - {{ \Carbon\Carbon::createFromFormat('H:i', last(config('booking.slots.6')))->addMinutes((int) config('booking.window_minutes'))->format('ga') }}</p>
                     </div>
                     <div class="border-r border-gray-100 pr-4">
                         <p class="font-bold text-gray-900">Sunday</p>

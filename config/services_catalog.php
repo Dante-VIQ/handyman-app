@@ -19,7 +19,7 @@ return [
             'Several small jobs at one address can usually be done in a single visit, so list everything when you book.',
         ],
         'includes' => [
-            'Door and hardware repair, adjustment and replacement',
+            'Door and hardware repair, adjustment and replacement (see door installation and repair)',
             'Cabinet, drawer and hinge repair',
             'Trim, baseboard and molding repair and installation',
             'Shelf, curtain rod, mirror and TV mounting',
@@ -105,8 +105,8 @@ return [
             'Work that falls outside what we are authorised to do is not something we take on; we will say so at the estimate.',
         ],
         'includes' => [
-            'Faucet and showerhead repair or replacement',
-            'Toilet repairs: flapper, fill valve, seat and replacement',
+            'Faucet repair and replacement, showerhead replacement',
+            'Toilet repair and replacement: flapper, fill valve, seat and full replacement',
             'Replacing worn supply lines and shut-off valves',
             'Sink, drain trap and garbage disposal replacement',
         ],
@@ -127,12 +127,56 @@ return [
         'includes' => [
             'Light fixture replacement',
             'Switch and outlet replacement',
-            'Ceiling fan installation on existing wiring',
+            'Ceiling fan installation and replacement on existing wiring',
             'Doorbell and basic fixture hardware',
         ],
         'faqs' => [
             ['Can you add a new circuit or change my panel?', 'No. That work needs a licensed electrician.'],
             ['Can you tell me if my wiring is safe?', 'We are not an inspection service. If something looks unsafe we will say so and recommend you contact a licensed electrician.'],
+        ],
+    ],
+    'door-repair' => [
+        'name' => 'Door installation and repair',
+        'title' => 'Door Repair and Installation in Kent, WA and Western Washington',
+        'description' => 'Interior door installation, sticking or sagging door repair, locks, hinges and door hardware. Free estimates and online booking in Kent and Western Washington.',
+        'headline' => 'Doors that open, close and latch properly',
+        'intro' => [
+            'A door that sticks, rubs, will not latch or has a broken knob is one of the most common home repairs we are asked to fix. We adjust, repair or replace interior doors and hardware so they work smoothly.',
+            'Looking for a local door repairman in Kent or nearby? Describe the problem when you book, add a photo if you can, and we will confirm an arrival window by email.',
+        ],
+        'includes' => [
+            'Interior door installation and replacement',
+            'Fixing sticking, rubbing and sagging doors',
+            'Hinge, strike plate and latch adjustment',
+            'Doorknob, handle and deadbolt replacement',
+            'Weatherstripping and door sweeps',
+            'Trim and casing repair around doors',
+        ],
+        'faqs' => [
+            ['Can you fix a door that will not latch?', 'Usually, yes. This is most often a strike plate or hinge adjustment and can often be done in one visit.'],
+            ['Do you install new interior doors?', 'Yes. Tell us the size and whether it is a pre-hung door when you book, and we will confirm at the estimate.'],
+        ],
+    ],
+    'tv-mounting' => [
+        'name' => 'TV mounting, shelving and assembly',
+        'title' => 'TV Mounting, Shelf Installation and Assembly in Kent, WA',
+        'description' => 'Wall-mounted TVs, floating shelves, curtain rods, mirrors and furniture assembly. Free estimates and online booking in Kent and Western Washington.',
+        'headline' => 'Mounted level, anchored properly',
+        'intro' => [
+            'TVs, shelves, mirrors and curtain rods look best when they are level and anchored into studs or the right wall fasteners. We handle the measuring, drilling and mounting so it is done safely.',
+            'We also assemble ready-to-assemble furniture, from bookcases to wardrobes, and can take care of several items in a single visit.',
+        ],
+        'includes' => [
+            'TV wall mounting',
+            'Floating shelf and shelving installation',
+            'Picture, mirror and artwork hanging',
+            'Curtain rod and blind installation',
+            'Ready-to-assemble furniture assembly',
+            'Cable concealment on the wall where practical',
+        ],
+        'faqs' => [
+            ['Do I need to supply the TV mount?', 'You can supply it or ask us to recommend one. Tell us your TV size and wall type when you book.'],
+            ['Can you mount a TV on any wall?', 'We check the wall type at the visit and use the right fasteners. If a wall is not suitable we will explain the options.'],
         ],
     ],
 ];
