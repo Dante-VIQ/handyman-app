@@ -32,8 +32,8 @@
                 <!-- Desktop Navigation -->
                 <nav class="hidden lg:flex items-center space-x-8">
                     <a href="/" class="nav-link font-medium text-gray-700 hover:text-blue-700">Home</a>
-                    <a href="/all-services" class="nav-link font-medium text-gray-700 hover:text-blue-700">Services</a>
-                    <a href="/all-about" class="nav-link font-medium text-gray-700 hover:text-blue-700">About Us</a>
+                    <a href="/services" class="nav-link font-medium text-gray-700 hover:text-blue-700">Services</a>
+                    <a href="/about" class="nav-link font-medium text-gray-700 hover:text-blue-700">About Us</a>
                     {{-- <a href="/fleet" class="nav-link font-medium text-gray-700 hover:text-blue-700">Our Fleet</a> --}}
                     <a href="/service-area" class="nav-link font-medium text-gray-700 hover:text-blue-700">Areas
                         Served</a>
@@ -96,8 +96,8 @@
             <div id="mobileNav" class="lg:hidden hidden py-4 border-t">
                 <div class="flex flex-col space-y-4">
                     <a href="/" class="font-medium text-gray-700 hover:text-blue-700 py-2">Home</a>
-                    <a href="/all-services" class="font-medium text-gray-700 hover:text-blue-700 py-2">Services</a>
-                    <a href="/all-about" class="font-medium text-gray-700 hover:text-blue-700 py-2">About Us</a>
+                    <a href="/services" class="font-medium text-gray-700 hover:text-blue-700 py-2">Services</a>
+                    <a href="/about" class="font-medium text-gray-700 hover:text-blue-700 py-2">About Us</a>
                     {{-- <a href="/fleet" class="font-medium text-gray-700 hover:text-blue-700 py-2">Our Fleet</a> --}}
                     <a href="/service-area" class="font-medium text-gray-700 hover:text-blue-700 py-2">Areas Served</a>
                     <a href="/contact" class="font-medium text-gray-700 hover:text-blue-700 py-2">Contact</a>

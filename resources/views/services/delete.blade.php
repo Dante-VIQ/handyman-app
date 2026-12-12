@@ -1,4 +1,4 @@
-  <form action="{{ route('sevice.destroy', $sevice->id) }}" method="POST"
+  <form action="{{ route('services.destroy', $sevice->id) }}" method="POST"
       onsubmit="return confirm('Are you sure you want to delete this service?')">
       @csrf
       @method('DELETE')

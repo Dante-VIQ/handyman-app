@@ -25,7 +25,7 @@
                         {{ Str::limit(strip_tags($about->description), 500, '...') }}
                     </p>
 
-                    <a class="btn btn-info py-3 px-5 mt-3" href="/all-about">
+                    <a class="btn btn-info py-3 px-5 mt-3" href="/about">
                         Read More </a>
                 </div>
             </div>

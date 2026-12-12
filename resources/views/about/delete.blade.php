@@ -1,4 +1,4 @@
-   <form action="{{ route('about.destroy', $about->id) }}" method="POST"
+   <form action="{{ route('abouts.destroy', $about->id) }}" method="POST"
        onsubmit="return confirm('Are you sure you want to delete this about section?')">
        @csrf
        @method('DELETE')

@@ -92,6 +92,13 @@ Route::name('booking.')->prefix('booking')->group(function () {
 
 // Public routes
 
+// Old URLs that were published before the routes were renamed: keep their link value
+Route::redirect('/all-about', '/about', 301);
+Route::redirect('/all-services', '/services', 301);
+Route::redirect('/facility', '/contact', 301);
+Route::redirect('/careteam', '/about', 301);
+Route::redirect('/service', '/services', 301);
+Route::redirect('/home', '/', 301);
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index']);
 Route::get('/robots.txt', [App\Http\Controllers\SitemapController::class, 'robots']);
 Route::get('/terms', [App\Http\Controllers\SeoPageController::class, 'terms'])->name('legal.terms');
@@ -118,9 +125,9 @@ Route::middleware(['auth', 'verified', 'role:master|engineer'])->group(function 
         ->name('licenses.download');
     // Admin routes
     // Route::prefix('admin')->middleware(['role:admin'])->group(function () {
-    Route::resource('admin/abouts', AboutController::class);
-    Route::resource('admin/services', ServiceController::class);
-    Route::resource('admin/images', ImageController::class);
+    Route::resource('admin/abouts', AboutController::class)->names('abouts');
+    Route::resource('admin/services', ServiceController::class)->names('services');
+    Route::resource('admin/images', ImageController::class)->names('images');
     Route::get('/admin/head', [ImageController::class, 'index']);
 
     //     Route::get('admin/head', function () {
