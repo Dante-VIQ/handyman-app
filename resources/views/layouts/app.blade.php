@@ -9,13 +9,9 @@
     <!-- Primary Meta Tags -->
     <title>@yield('title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')</title>
     <meta name="title" content="@yield('meta_title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')">
-    <meta name="description" content="@yield('meta_description', 'Professional handyman services in Kent and across Western Washington. Bathroom remodeling, flooring, drywall, plumbing, electrical. Remote ready, family owned since 2012.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'handyman, home renovation, bathroom remodeling, flooring, drywall, painting, plumbing, electrical, Kent WA, Auburn WA, Seattle handyman')">
-    <meta name="author" content="GB Handyman Solutions LLC">
+    <meta name="description" content="@yield('meta_description', 'Professional handyman services in Kent and across Western Washington. Bathroom remodeling, flooring, drywall, plumbing, electrical.')">
+    <meta name="author" content="{{ config('business.name') }}">
     <meta name="robots" content="@yield('robots', 'index, follow')">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="7 days">
-    <meta name="google-site-verification" content="k5pI9JSyx2tyMJAqzBHh0iHRg1L6AjXWR5FwU6Dhe0w" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="@yield('canonical', url()->current())">
@@ -24,8 +20,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:title" content="@yield('og_title', 'GB Handyman Solutions – Professional Home Repairs')">
-    <meta property="og:description" content="@yield('og_description', 'Professional handyman services in Kent and across Western Washington. Family owned since 2012.')">
-    <meta property="og:image" content="@yield('og_image', asset('/images/logo.jpg'))">
+    <meta property="og:description" content="@yield('og_description', 'Professional handyman services in Kent and across Western Washington.')">
+    <meta property="og:image" content="@yield('og_image', asset('images/logo.png'))">
     <meta property="og:site_name" content="GB Handyman Solutions">
     <meta property="og:locale" content="en_US">
 
@@ -34,7 +30,7 @@
     <meta name="twitter:url" content="@yield('twitter_url', url()->current())">
     <meta name="twitter:title" content="@yield('twitter_title', 'GB Handyman Solutions – Professional Home Repairs')">
     <meta name="twitter:description" content="@yield('twitter_description', 'Professional handyman services in Kent and across Western Washington.')">
-    <meta name="twitter:image" content="@yield('twitter_image', asset('/images/logo.jpg'))">
+    <meta name="twitter:image" content="@yield('twitter_image', asset('images/logo.png'))">
 
     <!-- Geo Tags (for local SEO) -->
     <meta name="geo.region" content="US-WA">
@@ -42,9 +38,12 @@
     <meta name="geo.position" content="47.3809;-122.2348">
     <meta name="ICBM" content="47.3809, -122.2348">
 
-    <!-- Verification (add your own) -->
-    <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE">
-    <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION">
+    @if (config('seo.google_site_verification'))
+        <meta name="google-site-verification" content="{{ config('seo.google_site_verification') }}">
+    @endif
+    @if (config('seo.bing_site_verification'))
+        <meta name="msvalidate.01" content="{{ config('seo.bing_site_verification') }}">
+    @endif
 
     <!-- Favicon & App Icons -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -155,6 +154,7 @@
 
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="UVdkbpgkTie4/A7w1YWM+A" async></script>
     @stack('styles')
+    @include('partials.schema-business')
     @stack('schema')
     @livewireStyles()
     @vite(['resources/css/app.css', 'resources/js/app.js'])

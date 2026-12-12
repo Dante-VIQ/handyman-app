@@ -47,7 +47,7 @@
                 <select id="service" name="service" required class="{{ $field }}">
                     <option value="">Choose a service</option>
                     @foreach ($services as $key => $service)
-                        <option value="{{ $key }}" @selected(old('service') === $key)>{{ $service['label'] }}</option>
+                        <option value="{{ $key }}" @selected(old('service', request('service')) === $key)>{{ $service['label'] }}</option>
                     @endforeach
                 </select>
 

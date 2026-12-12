@@ -23,7 +23,7 @@ $serviceListSchema = [
                 "name" => "Bathroom Remodeling",
                 "description" => "Complete bathroom renovation including tile, vanity, shower installation, and fixtures.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Seattle", "Tacoma", "Bellevue"],
                 "serviceType" => "Bathroom Remodeling"
@@ -37,7 +37,7 @@ $serviceListSchema = [
                 "name" => "Flooring Installation",
                 "description" => "Hardwood, laminate, vinyl, and tile flooring installation and repair.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Seattle", "Redmond", "Issaquah"],
                 "serviceType" => "Flooring"
@@ -51,7 +51,7 @@ $serviceListSchema = [
                 "name" => "Drywall Repair & Installation",
                 "description" => "Professional drywall repair, texturing, and installation for any room.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Federal Way", "Tacoma"],
                 "serviceType" => "Drywall"
@@ -65,7 +65,7 @@ $serviceListSchema = [
                 "name" => "Plumbing Services",
                 "description" => "Faucet repair, pipe replacement, toilet installation, and fixture upgrades.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Seattle", "Olympia", "Lacey"],
                 "serviceType" => "Plumbing"
@@ -79,7 +79,7 @@ $serviceListSchema = [
                 "name" => "Electrical Services",
                 "description" => "Outlet installation, lighting, panel upgrades, and electrical troubleshooting.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Bellevue", "Redmond", "Kirkland"],
                 "serviceType" => "Electrical"
@@ -93,7 +93,7 @@ $serviceListSchema = [
                 "name" => "Painting Services",
                 "description" => "Interior and exterior painting, color consultation, and touch-ups.",
                 "provider" => [
-                    "@id" => "https://www.gbhandyman.com/#business"
+                    "@id" => url('/') . "/#business"
                 ],
                 "areaServed" => ["Kent", "Auburn", "Seattle", "Tacoma", "Puyallup"],
                 "serviceType" => "Painting"

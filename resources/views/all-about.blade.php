@@ -16,12 +16,12 @@
 $aboutSchema = [
     "@context" => "https://schema.org",
     "@type" => "AboutPage",
-    "@id" => "https://www.gbhandyman.com/about#about",
+    "@id" => url('/') . "/about#about",
     "name" => "About GB Handyman Solutions",
     "description" => "Family-owned handyman service serving Western Washington since 2012",
-    "url" => "https://www.gbhandyman.com/about",
+    "url" => url('/') . "/about",
     "mainEntity" => [
-        "@id" => "https://www.gbhandyman.com/#business"
+        "@id" => url('/') . "/#business"
     ],
     "breadcrumb" => [
         "@type" => "BreadcrumbList",
@@ -30,13 +30,13 @@ $aboutSchema = [
                 "@type" => "ListItem",
                 "position" => 1,
                 "name" => "Home",
-                "item" => "https://www.gbhandyman.com"
+                "item" => url('/')
             ],
             [
                 "@type" => "ListItem",
                 "position" => 2,
                 "name" => "About",
-                "item" => "https://www.gbhandyman.com/about"
+                "item" => url('/') . "/about"
             ]
         ]
     ]
@@ -45,12 +45,12 @@ $aboutSchema = [
 $glenSchema = [
     "@context" => "https://schema.org",
     "@type" => "Person",
-    "@id" => "https://www.gbhandyman.com/#glen",
+    "@id" => url('/') . "/#glen",
     "name" => "Glen",
     "description" => "Founder of GB Handyman Solutions with 18 years of experience in bathroom remodeling, carpentry, electrical and plumbing",
-    "image" => "https://www.gbhandyman.com/images/glen.jpg",
+    "image" => url('/') . "/images/glen.jpg",
     "worksFor" => [
-        "@id" => "https://www.gbhandyman.com/#business"
+        "@id" => url('/') . "/#business"
     ],
     "jobTitle" => "Founder & Lead Craftsman",
     "knowsAbout" => ["Bathroom Remodeling", "Carpentry", "Tile Installation", "Home Renovation", "Electrical", "Plumbing", "Flooring", "Drywall"]

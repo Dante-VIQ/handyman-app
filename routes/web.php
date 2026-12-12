@@ -93,6 +93,12 @@ Route::name('booking.')->prefix('booking')->group(function () {
 // Public routes
 
 Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index']);
+Route::get('/robots.txt', [App\Http\Controllers\SitemapController::class, 'robots']);
+Route::get('/llms.txt', [App\Http\Controllers\SitemapController::class, 'llms']);
+Route::get('/services/{slug}', [App\Http\Controllers\SeoPageController::class, 'service'])
+    ->where('slug', '[a-z0-9-]+')->name('seo.service');
+Route::get('/areas/{slug}', [App\Http\Controllers\SeoPageController::class, 'city'])
+    ->where('slug', '[a-z0-9-]+')->name('seo.city');
 
 Route::middleware(['auth', 'verified', 'role:master|engineer'])->group(function () {
     Route::get('/analysis', [AdminController::class, 'index'])->name('analysis');

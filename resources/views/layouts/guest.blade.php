@@ -8,8 +8,9 @@
 
     <!-- Primary Meta Tags -->
     <title>@yield('title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')</title>
+    <meta name="robots" content="noindex, nofollow">
     <meta name="title" content="@yield('meta_title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')">
-    <meta name="description" content="@yield('meta_description', 'Professional handyman services in Kent and across Western Washington. Bathroom remodeling, flooring, drywall, plumbing, electrical. Remote ready, family owned since 2012.')">
+    <meta name="description" content="@yield('meta_description', 'Professional handyman services in Kent and across Western Washington. Bathroom remodeling, flooring, drywall, plumbing, electrical.')">
     <meta name="keywords" content="@yield('meta_keywords', 'handyman, home renovation, bathroom remodeling, flooring, drywall, painting, plumbing, electrical, Kent WA, Auburn WA, Seattle handyman')">
     <meta name="author" content="GB Handyman Solutions LLC">
     <meta name="robots" content="@yield('robots', 'index, follow')">
@@ -24,7 +25,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta property="og:title" content="@yield('og_title', 'GB Handyman Solutions – Professional Home Repairs')">
-    <meta property="og:description" content="@yield('og_description', 'Professional handyman services in Kent and across Western Washington. Family owned since 2012.')">
+    <meta property="og:description" content="@yield('og_description', 'Professional handyman services in Kent and across Western Washington.')">
     <meta property="og:image" content="@yield('og_image', asset('images/gb-handyman-og.jpg'))">
     <meta property="og:site_name" content="GB Handyman Solutions">
     <meta property="og:locale" content="en_US">
