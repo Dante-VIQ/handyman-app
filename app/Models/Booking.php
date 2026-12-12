@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model
@@ -22,6 +24,11 @@ class Booking extends Model
         'email',
         'phone',
         'relationship',
+        'address',
+        'city',
+        'zip',
+        'job_description',
+        'photos',
         'resident_name',
         'attendees',
         'special_requests',
@@ -38,6 +45,7 @@ class Booking extends Model
         'cancelled_at' => 'datetime',
         'reminder_sent_at' => 'datetime',
         'attendees' => 'integer',
+        'photos' => 'array',
     ];
 
     protected static function boot()
@@ -102,31 +110,28 @@ class Booking extends Model
         return $this->appointment_date->format('l, F j, Y');
     }
 
+    /** Arrival window, e.g. "9:00 - 11:00 AM" (business time). */
     public function getFormattedTimeAttribute()
     {
-        return date('g:i A', strtotime($this->appointment_time));
+        $start = Carbon::createFromFormat('H:i', $this->appointment_time);
+        $end = $start->copy()->addMinutes((int) config('booking.window_minutes', 120));
+
+        return $start->format('g:i') . ' - ' . $end->format('g:i A');
     }
 
     public function getDurationAttribute()
     {
-        $durations = [
-            'tour' => 60,
-            'assessment' => 90,
-            'virtual' => 45
-        ];
-
-        return $durations[$this->type] ?? 60;
+        return config("booking.services.{$this->type}.duration", 60);
     }
 
     public function getTypeLabelAttribute()
     {
-        $labels = [
-            'tour' => 'Facility Tour',
-            'assessment' => 'Care Assessment',
-            'virtual' => 'Virtual Tour'
-        ];
+        return config("booking.services.{$this->type}.label", Str::headline((string) $this->type));
+    }
 
-        return $labels[$this->type] ?? 'Tour';
+    public function getFullAddressAttribute()
+    {
+        return trim(implode(', ', array_filter([$this->address, $this->city, 'WA ' . $this->zip])));
     }
 
     // Methods
@@ -143,14 +148,14 @@ class Booking extends Model
         $this->update([
             'status' => 'cancelled',
             'cancelled_at' => now(),
-            'notes' => $this->notes . "\nCancellation reason: " . $reason
+            'notes' => trim($this->notes . "\nCancellation reason: " . ($reason ?: 'not given'))
         ]);
     }
 
     public function isUpcoming()
     {
         return in_array($this->status, ['pending', 'confirmed'], true) &&
-               $this->appointment_date >= now()->toDateString();
+               $this->appointment_date->toDateString() >= Carbon::now(config('booking.timezone'))->toDateString();
     }
 
     public function shouldSendReminder()
