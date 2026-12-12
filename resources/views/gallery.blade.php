@@ -1,14 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Before & After Gallery | Handyman Projects in Kent, Auburn, Seattle WA')
-@section('meta_title', 'Handyman Before & After Photos | Bathroom, Kitchen, Flooring Projects')
-@section('meta_description',
-    '📸 See real transformations from GB Handyman Solutions. Browse our gallery of bathroom
-    remodels, flooring installations, kitchen renovations, and painting projects in Kent, Auburn, Seattle, and across
-    Western Washington.')
-@section('meta_keywords',
-    'handyman before after photos, bathroom remodel pictures, flooring installation photos,
-    kitchen renovation images, handyman portfolio Kent WA, home improvement gallery')
+@section('title', 'Handyman Project Photos | Kent, WA | GB Handyman')
+@section('meta_description', 'Photos of handyman and remodeling work by GB Handyman Solutions in Kent and Western Washington: bathrooms, flooring, drywall and painting.')
+
 @section('canonical', route('gallery'))
 
 @push('schema')

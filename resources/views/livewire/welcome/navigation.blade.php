@@ -16,11 +16,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link href="/all-services" :active="request()->routeIs('/all-services')" wire:navigate>
+                    <x-nav-link href="/services" :active="request()->routeIs('all-services')" wire:navigate>
                         {{ __('Services') }}
                     </x-nav-link>
 
-                    <x-nav-link href="/all-about" :active="request()->routeIs('/all-about')" wire:navigate>
+                    <x-nav-link href="/about" :active="request()->routeIs('all-about')" wire:navigate>
                         {{ __('About') }}
                     </x-nav-link>
                 </div>
@@ -57,10 +57,10 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="/all-services" :active="request()->routeIs('/all-services')" wire:navigate>
+            <x-responsive-nav-link href="/services" :active="request()->routeIs('all-services')" wire:navigate>
                 {{ __('Services') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="/all-about" :active="request()->routeIs('/all-about')" wire:navigate>
+            <x-responsive-nav-link href="/about" :active="request()->routeIs('all-about')" wire:navigate>
                 {{ __('About') }}
             </x-responsive-nav-link>
         </div>

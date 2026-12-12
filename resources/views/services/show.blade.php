@@ -28,7 +28,7 @@
                 <div class="max-w-3xl">
                     <span class="bg-amber-200 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold inline-flex items-center gap-1"><i class="fas fa-toolbox"></i> What we fix</span>
                     <h1 class="text-5xl md:text-6xl font-black text-gray-900 mt-6 leading-tight">Every job, big or small —<br><span class="text-amber-600">we've got the tool</span></h1>
-                    <p class="text-xl text-gray-600 mt-6 max-w-2xl">From a dripping tap to a full room refresh. Browse our services, then book us online or give us a call.</p>
+                    <p class="text-xl text-gray-600 mt-6 max-w-2xl">From a dripping faucet to a full room refresh. Browse our services, then book us online or give us a call.</p>
                     <div class="flex flex-wrap gap-4 mt-10">
                         <a href="#service-grid" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-amber-200/50 transition-all duration-300 ring-2 ring-amber-300/50 ring-offset-2 ring-offset-white hover:ring-amber-400 hover:shadow-xl transform hover:scale-[1.02]"><i class="fas fa-magnifying-glass"></i> Browse all services</a>
                         <a href="tel:+12024601753" class="bg-white border-2 border-red-300 hover:bg-amber-50 text-gray-700 px-8 py-4 rounded-xl font-bold flex items-center gap-2 transition-all"><i class="fas fa-phone-alt text-amber-500"></i> Call +1 (202) 460 1753</a>
@@ -99,11 +99,11 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Doors & windows</h3>
                     <p class="text-gray-100/90">Squeaky hinges, sticking doors, broken handles, draft proofing, and lock adjustments.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £45</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
-            <!-- Drywall & plasterboard card -->
+            <!-- Drywall & wallboard card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
@@ -115,9 +115,9 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-border-all"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Drywall & plasterboard</h3>
+                    <h3 class="text-xl font-bold mb-2 text-white">Drywall & wallboard</h3>
                     <p class="text-gray-100/90">Patching holes, fixing cracks, skim coating, and texturing – seamless repairs.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £60</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -135,7 +135,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Furniture repair</h3>
                     <p class="text-gray-100/90">Wobbly legs, broken drawers, loose joints – we can fix most wooden furniture.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £35</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
@@ -148,7 +148,7 @@
             <h2 class="text-4xl font-bold text-gray-900">Plumbing & wet trades</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Taps & toilets card -->
+            <!-- Faucets & toilets card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
@@ -160,9 +160,9 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-faucet"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Taps & toilets</h3>
-                    <p class="text-gray-100/90">Dripping taps, new faucets, running toilets, cistern repairs, and leak detection.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £55</span>
+                    <h3 class="text-xl font-bold mb-2 text-white">Faucets & toilets</h3>
+                    <p class="text-gray-100/90">Dripping faucets, new faucets, running toilets, cistern repairs, and leak detection.</p>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -180,7 +180,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Drains & blockages</h3>
                     <p class="text-gray-100/90">Clearing clogged sinks, showers, and external drains. High-pressure jetting available.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £65</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -198,7 +198,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Appliance installs</h3>
                     <p class="text-gray-100/90">Washing machines, dishwashers, and fridge water lines – connected safely.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £70</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
@@ -224,16 +224,16 @@
                         <i class="fas fa-lightbulb"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Lighting & fixtures</h3>
-                    <p class="text-gray-100/90">Fitting new lights, ceiling fans, chandeliers, and replacing old sockets.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £40</span>
+                    <p class="text-gray-100/90">Installing new lights, ceiling fans, chandeliers, and replacing old outlets.</p>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
-            <!-- Sockets & switches card -->
+            <!-- Outlets & switches card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1556905200-27956576b70b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                         alt="Electrical socket"
+                         alt="Electrical outlet"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-900/30 to-gray-900/40"></div>
                 </div>
@@ -241,9 +241,9 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-plug"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Sockets & switches</h3>
-                    <p class="text-gray-100/90">Adding new outlets, USB sockets, dimmer switches, and fixing faulty ones.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £35</span>
+                    <h3 class="text-xl font-bold mb-2 text-white">Outlets & switches</h3>
+                    <p class="text-gray-100/90">Adding new outlets, USB outlets, dimmer switches, and fixing faulty ones.</p>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -261,7 +261,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Smart home setup</h3>
                     <p class="text-gray-100/90">Thermostats, doorbells, security cameras – we install and connect.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £65</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
@@ -287,16 +287,16 @@
                         <i class="fas fa-shelves"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Shelving & storage</h3>
-                    <p class="text-gray-100/90">Custom shelving, bookcases, cupboard repairs, and fitting flat-pack storage.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £50</span>
+                    <p class="text-gray-100/90">Custom shelving, bookcases, cabinet repairs, and fitting ready-to-assemble storage.</p>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
-            <!-- Skirting & architrave card -->
+            <!-- Baseboards & architrave card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                         alt="Skirting boards"
+                         alt="Baseboards"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-900/30 to-gray-900/40"></div>
                 </div>
@@ -304,17 +304,17 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-stairs"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Skirting & architrave</h3>
-                    <p class="text-gray-100/90">Fitting new skirting boards, door frames, and decorative mouldings.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £65</span>
+                    <h3 class="text-xl font-bold mb-2 text-white">Baseboards & architrave</h3>
+                    <p class="text-gray-100/90">Installing new baseboards, door frames, and decorative moldings.</p>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
-            <!-- Garden fences & gates card -->
+            <!-- Yard fences & gates card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                         alt="Garden fence"
+                         alt="Yard fence"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-900/30 to-gray-900/40"></div>
                 </div>
@@ -322,19 +322,19 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-fence"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Garden fences & gates</h3>
+                    <h3 class="text-xl font-bold mb-2 text-white">Yard fences & gates</h3>
                     <p class="text-gray-100/90">Repairing fence panels, building gates, and treating timber.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £80</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- PAINTING & DECORATING category -->
+    <!-- PAINTING & FINISHING category -->
     <div id="painting" class="scroll-mt-32 mb-16 relative">
         <div class="flex items-center gap-3 mb-8">
             <div class="bg-amber-500 text-white p-4 rounded-2xl shadow-md"><i class="fas fa-paint-roller text-3xl"></i></div>
-            <h2 class="text-4xl font-bold text-gray-900">Painting & decorating</h2>
+            <h2 class="text-4xl font-bold text-gray-900">Painting & finishing</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Interior painting card -->
@@ -351,7 +351,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Interior painting</h3>
                     <p class="text-gray-100/90">Walls, ceilings, woodwork – clean lines, premium paints, minimal mess.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £120/room</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -369,7 +369,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Wallpaper hanging</h3>
                     <p class="text-gray-100/90">Stripping old paper, hanging new, and pattern matching.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £90</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -387,7 +387,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Touch-ups & refreshes</h3>
                     <p class="text-gray-100/90">Small patches, scuff cover-ups, and cabinet repainting.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £40</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
@@ -400,7 +400,7 @@
             <h2 class="text-4xl font-bold text-gray-900">Assembly & mounting</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Flat-pack furniture card -->
+            <!-- Ready-to-assemble furniture card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
@@ -412,9 +412,9 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-chair"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Flat-pack furniture</h3>
+                    <h3 class="text-xl font-bold mb-2 text-white">Ready-to-assemble furniture</h3>
                     <p class="text-gray-100/90">IKEA, Argos, Wayfair – we assemble anything from beds to cabinets.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £35</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -432,7 +432,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">TV & soundbar mounting</h3>
                     <p class="text-gray-100/90">Secure wall mounting, cable hiding, and perfect positioning.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £55</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -450,7 +450,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Mirrors & artwork</h3>
                     <p class="text-gray-100/90">Hanging heavy mirrors, pictures, and shelves level and secure.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £25</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
         </div>
@@ -463,11 +463,11 @@
             <h2 class="text-4xl font-bold text-gray-900">Outdoor & extra services</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Garden & shed card -->
+            <!-- Yard & shed card -->
             <div class="service-card relative overflow-hidden rounded-3xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1 group">
                 <div class="absolute inset-0 z-0">
                     <img src="https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                         alt="Garden shed"
+                         alt="Yard shed"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-br from-gray-900/40 via-gray-900/30 to-gray-900/40"></div>
                 </div>
@@ -475,9 +475,9 @@
                     <div class="bg-amber-100/90 backdrop-blur-sm w-16 h-16 rounded-2xl flex items-center justify-center text-3xl text-amber-700 mb-5 shadow-md">
                         <i class="fas fa-umbrella-beach"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2 text-white">Garden & shed</h3>
+                    <h3 class="text-xl font-bold mb-2 text-white">Yard & shed</h3>
                     <p class="text-gray-100/90">Shed repairs, gate fixing, raised beds, and fence maintenance.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £50</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -495,7 +495,7 @@
                     </div>
                     <h3 class="text-xl font-bold mb-2 text-white">Flatpack & playsets</h3>
                     <p class="text-gray-100/90">Children's playhouses, climbing frames, and outdoor furniture assembly.</p>
-                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">from £70</span>
+                    <span class="inline-block mt-4 bg-amber-500/90 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-semibold text-sm">Free estimate</span>
                 </div>
             </div>
 
@@ -525,7 +525,7 @@
             <div class="max-w-7xl mx-auto px-5 sm:px-8 text-center">
                 <span class="bg-white text-amber-700 px-5 py-2 rounded-full text-sm font-semibold shadow-sm"><i class="fas fa-pencil-ruler mr-1"></i> Bespoke work</span>
                 <h2 class="text-4xl font-bold mt-4 text-gray-900">Need something custom? We build it.</h2>
-                <p class="text-gray-600 text-xl mt-3 max-w-2xl mx-auto">Built-in shelving, home bars, decking, kitchen islands – we can design and build it to your exact specs.</p>
+                <p class="text-gray-600 text-xl mt-3 max-w-2xl mx-auto">Built-in shelving, home bars, deck building, kitchen islands – we can design and build it to your exact specs.</p>
                 <div class="flex flex-wrap justify-center gap-4 mt-8">
                     <a href="/contact" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-4 rounded-xl font-bold shadow-lg flex items-center gap-2 transition-all"><i class="fas fa-drafting-compass"></i> Discuss your project</a>
                 </div>
@@ -557,7 +557,7 @@
         <section class="bg-gray-900 text-white py-8 mt-8">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 text-center">
                 <i class="fas fa-tools text-6xl text-amber-400 mb-5"></i>
-                <h2 class="text-4xl font-bold">Ready to tick that to-do list off?</h2>
+                <h2 class="text-4xl font-bold">Ready to cross that off your to-do list?</h2>
                 <p class="text-gray-300 text-xl mt-3 max-w-2xl mx-auto">Book online or give us a call. We'll take it from there.</p>
                 <div class="flex flex-wrap justify-center gap-5 mt-10">
                     <a href="#contact" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-5 px-10 rounded-xl shadow-lg shadow-amber-200/50 transition-all duration-300 ring-2 ring-amber-300/50 ring-offset-2 ring-offset-white hover:ring-amber-400 hover:shadow-xl transform hover:scale-[1.02]">

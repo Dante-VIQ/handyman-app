@@ -12,6 +12,8 @@ return [
         'bathroom' => ['label' => 'Bathroom remodeling', 'duration' => 120],
         'flooring' => ['label' => 'Flooring installation or repair', 'duration' => 120],
         'drywall-painting' => ['label' => 'Drywall and painting', 'duration' => 120],
+        'door-repair' => ['label' => 'Door installation or repair', 'duration' => 120],
+        'tv-mounting' => ['label' => 'TV mounting, shelving and assembly', 'duration' => 120],
         'plumbing' => ['label' => 'Plumbing', 'duration' => 120],
         'electrical' => ['label' => 'Electrical', 'duration' => 120],
     ],

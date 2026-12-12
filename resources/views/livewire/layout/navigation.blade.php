@@ -39,11 +39,11 @@ new class extends Component {
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center space-x-4">
                 <a href="/" class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('/') ? 'text-gold' : '' }}">Home</a>
-                <a href="/all-about"
+                <a href="/about"
                     class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('all-about*') ? 'text-gold' : '' }}">About</a>
-                <a href="/facility"
+                <a href="/contact"
                     class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('facility*') ? 'text-gold' : '' }}">Facility</a>
-                <a href="/careteam" class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('careteam*') ? 'text-gold' : '' }}">Care Team</a>
+                <a href="/about" class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('about*') ? 'text-gold' : '' }}">Care Team</a>
                 <a href="/contact"
                     class="font-semibold text-gray-700 hover:text-gold transition duration-200 {{ request()->is('contact*') ? 'text-gold' : '' }}">Contact</a>
                 @role('master|engineer')
@@ -112,12 +112,12 @@ new class extends Component {
             <!-- Navigation Links -->
             <a href="/" @click="mobileMenuOpen = false"
                 class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('/') ? 'text-gold bg-gray-50' : '' }}">Home</a>
-            <a href="/all-about" @click="mobileMenuOpen = false"
+            <a href="/about" @click="mobileMenuOpen = false"
                 class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('all-about*') ? 'text-gold bg-gray-50' : '' }}">About</a>
-            <a href="/facility" @click="mobileMenuOpen = false"
+            <a href="/contact" @click="mobileMenuOpen = false"
                 class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('facility*') ? 'text-gold bg-gray-50' : '' }}">Facility</a>
-            <a href="/careteam" @click="mobileMenuOpen = false"
-                class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('careteam*') ? 'text-gold bg-gray-50' : '' }}">Care Team</a>
+            <a href="/about" @click="mobileMenuOpen = false"
+                class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('about*') ? 'text-gold bg-gray-50' : '' }}">Care Team</a>
             <a href="/contact" @click="mobileMenuOpen = false"
                 class="block py-3 px-4 text-base font-semibold text-gray-700 hover:text-gold hover:bg-gray-50 rounded-lg transition {{ request()->is('contact*') ? 'text-gold bg-gray-50' : '' }}">Contact</a>
 

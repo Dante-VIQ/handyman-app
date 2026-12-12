@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
     <meta charset="utf-8">
@@ -7,20 +7,21 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Primary Meta Tags -->
-    <title>@yield('title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')</title>
-    <meta name="title" content="@yield('meta_title', 'GB Handyman Solutions – Professional Home Repairs in Kent, WA')">
-    <meta name="description" content="@yield('meta_description', 'Professional handyman services in Kent and across Western Washington. Bathroom remodeling, flooring, drywall, plumbing, electrical.')">
+    <title>@yield('title', 'Handyman in Kent, WA | Home Repair & Remodeling | GB Handyman')</title>
+        <meta name="description" content="@yield('meta_description', 'Local handyman in Kent, WA for home repair, drywall repair, bathroom remodeling, flooring and painting across King and Pierce County. Free estimates – book online.')">
     <meta name="author" content="{{ config('business.name') }}">
     <meta name="robots" content="@yield('robots', 'index, follow')">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="en-us" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="x-default" href="@yield('canonical', url()->current())">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="@yield('og_url', url()->current())">
-    <meta property="og:title" content="@yield('og_title', 'GB Handyman Solutions – Professional Home Repairs')">
-    <meta property="og:description" content="@yield('og_description', 'Professional handyman services in Kent and across Western Washington.')">
+    <meta property="og:title" content="{{ trim($__env->yieldContent('og_title')) ?: trim($__env->yieldContent('title', 'Handyman in Kent, WA | GB Handyman')) }}">
+    <meta property="og:description" content="{{ trim($__env->yieldContent('og_description')) ?: trim($__env->yieldContent('meta_description', 'Local handyman in Kent, WA. Free estimates – book online.')) }}">
     <meta property="og:image" content="@yield('og_image', asset('images/logo.png'))">
     <meta property="og:site_name" content="GB Handyman Solutions">
     <meta property="og:locale" content="en_US">
@@ -28,13 +29,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="@yield('twitter_url', url()->current())">
-    <meta name="twitter:title" content="@yield('twitter_title', 'GB Handyman Solutions – Professional Home Repairs')">
-    <meta name="twitter:description" content="@yield('twitter_description', 'Professional handyman services in Kent and across Western Washington.')">
+    <meta name="twitter:title" content="{{ trim($__env->yieldContent('twitter_title')) ?: trim($__env->yieldContent('title', 'Handyman in Kent, WA | GB Handyman')) }}">
+    <meta name="twitter:description" content="{{ trim($__env->yieldContent('twitter_description')) ?: trim($__env->yieldContent('meta_description', 'Local handyman in Kent, WA. Free estimates – book online.')) }}">
     <meta name="twitter:image" content="@yield('twitter_image', asset('images/logo.png'))">
 
     <!-- Geo Tags (for local SEO) -->
     <meta name="geo.region" content="US-WA">
-    <meta name="geo.placename" content="Kent, Auburn, Seattle, Tacoma, Olympia">
+    <meta name="geo.placename" content="{{ config('business.city') }}, {{ config('business.region') }}">
     <meta name="geo.position" content="47.3809;-122.2348">
     <meta name="ICBM" content="47.3809, -122.2348">
 

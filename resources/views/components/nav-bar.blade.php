@@ -184,7 +184,7 @@
 
                 <!-- Mobile CTA -->
                 <div class="pt-4 mt-4 border-t border-amber-100">
-                    <a href="/quote" @click="mobileMenuOpen = false"
+                    <a href="/booking" @click="mobileMenuOpen = false"
                         class="flex items-center justify-center gap-2 px-5 py-4 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl font-semibold shadow-md hover:from-amber-600 hover:to-amber-700 transition-all duration-200">
                         <i class="fas fa-calculator"></i>
                         Get Free Estimate
