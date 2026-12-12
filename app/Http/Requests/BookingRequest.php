@@ -2,50 +2,66 @@
 
 namespace App\Http\Requests;
 
+use App\Services\BookingService;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class BookingRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
-        return true;
+        return true; // public booking form
     }
-    
-    public function rules()
+
+    public function rules(): array
     {
         return [
             // Honeypot: hidden field that only bots fill in
             'website' => 'prohibited',
-            'type' => 'required|in:tour,assessment,virtual',
-            'appointment_date' => 'required|date|after_or_equal:today',
-            'appointment_time' => 'required|string',
-            'first_name' => 'required|string|max:50',
-            'last_name' => 'required|string|max:50',
-            'email' => 'required|email|max:100',
-            'phone' => 'required|string|max:20',
-            'relationship' => 'required|in:spouse,child,sibling,other-relative,friend,self,professional',
-            'resident_name' => 'nullable|string|max:100',
-            'attendees' => 'required|integer|min:1|max:5',
-            'special_requests' => 'nullable|string|max:1000',
-        ];
-    }
-    
-    public function messages()
-    {
-        return [
-            'appointment_date.after_or_equal' => 'Please select a future date.',
-            'attendees.max' => 'Maximum of 5 attendees allowed per tour.',
+
+            'service' => ['required', Rule::in(array_keys(config('booking.services')))],
+            'appointment_date' => ['required', 'date_format:Y-m-d'],
+            'appointment_time' => ['required', 'date_format:H:i'],
+
+            'first_name' => ['required', 'string', 'max:50'],
+            'last_name' => ['required', 'string', 'max:50'],
+            'email' => ['required', 'email:rfc', 'max:100'],
+            'phone' => ['required', 'string', 'regex:/^\d{10,15}$/'],
+
+            'address' => ['required', 'string', 'max:150'],
+            'city' => ['required', 'string', 'max:100'],
+            'zip' => [
+                'required', 'regex:/^\d{5}$/',
+                function ($attribute, $value, $fail) {
+                    if (! app(BookingService::class)->isServiceAreaZip($value)) {
+                        $fail('That ZIP code is outside our Western Washington service area. Please call us and we will see what we can do.');
+                    }
+                },
+            ],
+
+            'job_description' => ['required', 'string', 'min:10', 'max:2000'],
+            'photos' => ['nullable', 'array', 'max:' . config('booking.limits.max_photos')],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
-    public function prepareForValidation()
+    public function messages(): array
     {
-        // Format phone number if needed
-        if ($this->has('phone')) {
-            $this->merge([
-                'phone' => preg_replace('/[^0-9]/', '', $this->phone)
-            ]);
-        }
+        return [
+            'phone.regex' => 'Enter a phone number with area code (10 digits).',
+            'zip.regex' => 'Enter a 5-digit ZIP code.',
+            'job_description.min' => 'Please tell us a little more about the job.',
+            'photos.max' => 'You can attach up to ' . config('booking.limits.max_photos') . ' photos.',
+            'photos.*.max' => 'Each photo must be 5 MB or smaller.',
+            'photos.*.image' => 'Photos must be JPG, PNG or WebP images.',
+        ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'phone' => preg_replace('/\D/', '', (string) $this->phone),
+            'email' => strtolower(trim((string) $this->email)),
+        ]);
     }
 }

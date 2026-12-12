@@ -2,54 +2,25 @@
 
 namespace App\Mail;
 
-use App\Models\Booking;
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
-use Illuminate\Queue\SerializesModels;
-
-class NewBookingNotification extends Mailable
+class NewBookingNotification extends BookingMessage
 {
-    use Queueable, SerializesModels;
-
-    public $booking;
-    public $priority;
-
-    public function __construct(Booking $booking)
-    {
-        $this->booking = $booking;
-        $this->priority = $this->determinePriority();
-    }
-
     public function build()
     {
-        $subject = "New Booking: {$this->booking->full_name} - {$this->booking->type_label}";
+        $b = $this->booking;
+        $urgent = $b->appointment_date->isToday() || $b->appointment_date->isTomorrow();
 
-        if ($this->priority === 'high') {
-            $subject = "URGENT: " . $subject;
-        }
-
-        return $this->subject($subject)
-                    ->view('emails.admin.booking-notification')
-                    ->with([
-                        'booking' => $this->booking,
-                        'priority' => $this->priority,
-                        'actionUrl' => route('admin.bookings.show', $this->booking->id)
-                    ]);
-    }
-
-    private function determinePriority()
-    {
-        // High priority for same-day bookings or care assessments
-        if ($this->booking->appointment_date->isToday() ||
-            $this->booking->type === 'assessment') {
-            return 'high';
-        }
-
-        // Medium priority for tomorrow's bookings
-        if ($this->booking->appointment_date->isTomorrow()) {
-            return 'medium';
-        }
-
-        return 'low';
+        return $this->render_(
+            ($urgent ? 'SOON: ' : '') . "New booking: {$b->full_name} - {$b->type_label}",
+            'New booking request',
+            $urgent ? 'This job is today or tomorrow.' : 'A customer submitted a booking request.',
+            $this->jobDetails() + array_filter([
+                'Customer' => $b->full_name,
+                'Phone' => $b->phone,
+                'Email' => $b->email,
+                'Photos attached' => $b->photos ? count($b->photos) . ' (open the booking to view)' : null,
+            ]),
+            route('admin.bookings.show', $b),
+            'Open in admin',
+        );
     }
 }

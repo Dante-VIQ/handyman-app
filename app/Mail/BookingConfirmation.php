@@ -3,79 +3,41 @@
 namespace App\Mail;
 
 use App\Models\Booking;
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
-use Illuminate\Queue\SerializesModels;
 
-class BookingConfirmation extends Mailable
+/** Customer email: "we received your request" or, once approved, "confirmed". */
+class BookingConfirmation extends BookingMessage
 {
-    use Queueable, SerializesModels;
-
-    public $booking;
-    public $bookingDetails;
-    public $preparationInstructions;
-
-    public function __construct(Booking $booking)
+    public function __construct(Booking $booking, public bool $confirmed = false)
     {
-        $this->booking = $booking;
-        $this->bookingDetails = $this->prepareBookingDetails();
-        $this->preparationInstructions = $this->getPreparationInstructions();
+        parent::__construct($booking);
     }
 
     public function build()
     {
-        return $this->subject('Amazing Palace - Booking Confirmation')
-                    ->view('emails.booking.confirmation')
-                    ->with([
-                        'booking' => $this->booking,
-                        'details' => $this->bookingDetails,
-                        'instructions' => $this->preparationInstructions
-                    ]);
-    }
+        $name = config('business.short_name');
 
-    private function prepareBookingDetails()
-    {
-        return [
-            'Booking Number' => $this->booking->booking_number,
-            'Appointment Type' => $this->booking->type_label,
-            'Date' => $this->booking->formatted_date,
-            'Time' => $this->booking->formatted_time,
-            'Duration' => $this->booking->duration . ' minutes',
-            'Your Name' => $this->booking->full_name,
-            'Email' => $this->booking->email,
-            'Phone' => $this->booking->phone,
-            'Number of Attendees' => $this->booking->attendees . ' person(s)',
-            'Resident Name' => $this->booking->resident_name ?? 'Not specified',
-            'Special Requests' => $this->booking->special_requests ?? 'None'
-        ];
-    }
+        if ($this->confirmed) {
+            return $this->render_(
+                "Your {$name} booking is confirmed",
+                'Your booking is confirmed',
+                "Hi {$this->booking->first_name}, we have you on the schedule. Please make sure someone is home during the arrival window.",
+                $this->jobDetails(),
+                $this->manageUrl(),
+                'View or cancel booking',
+            );
+        }
 
-    private function getPreparationInstructions()
-    {
-        $instructions = [
-            'tour' => [
-                'Please arrive 10 minutes before your scheduled time.',
-                'Bring a list of any questions you may have.',
-                'Comfortable walking shoes are recommended.',
-                'Feel free to bring family members or friends.',
-                'Photo ID may be required for security purposes.'
+        return $this->render_(
+            "We received your {$name} booking request",
+            'We received your request',
+            [
+                "Hi {$this->booking->first_name}, thanks for booking with {$name}.",
+                'We will review the details and confirm your arrival window within one business day.',
             ],
-            'assessment' => [
-                'Please bring any relevant medical records or medication lists.',
-                'Arrive 15 minutes early to complete necessary paperwork.',
-                'Have insurance information available if applicable.',
-                'Bring a list of current medications and dosages.',
-                'Consider bringing a family member or caregiver.'
-            ],
-            'virtual' => [
-                'Test your video/audio connection 10 minutes before the tour.',
-                'Ensure you have a stable internet connection.',
-                'Prepare any questions in advance.',
-                'Find a quiet, well-lit space for the call.',
-                'Have pen and paper ready for notes.'
-            ]
-        ];
-
-        return $instructions[$this->booking->type] ?? $instructions['tour'];
+            $this->jobDetails(),
+            $this->manageUrl(),
+            'View or cancel booking',
+            'To change the date or time, reply to this email or call us.',
+        );
     }
 }

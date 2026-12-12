@@ -48,9 +48,6 @@ Route::get('gallery', function () {
 })->name('gallery');
 
 // routes/web.php
-Route::get('/booking', function () {
-    return view('booking');
-})->name('booking');
 
 // Route::get('testimonials', Testimonials::class)->name('testimonials');
 Route::view('profile', 'profile')
@@ -175,6 +172,8 @@ Route::middleware(['auth', 'verified', 'role:master|engineer'])->group(function 
     Route::get('admin/bookings/export', [AdminBookingController::class, 'export'])->name('admin.bookings.export');
     Route::get('admin/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings.index');
     Route::get('admin/bookings/{booking}', [AdminBookingController::class, 'show'])->name('admin.bookings.show');
+    Route::get('admin/bookings/{booking}/photos/{index}', [AdminBookingController::class, 'photo'])
+        ->whereNumber('index')->name('admin.bookings.photo');
     Route::get('admin/bookings/{booking}/edit', [AdminBookingController::class, 'edit'])->name('admin.bookings.edit');
     Route::put('admin/bookings/{booking}', [AdminBookingController::class, 'update'])->name('admin.bookings.update');
     Route::delete('admin/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('admin.bookings.destroy');

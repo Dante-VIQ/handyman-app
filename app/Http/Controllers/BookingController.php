@@ -10,7 +10,9 @@ use App\Services\BookingService;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use App\Exceptions\SlotUnavailable;
 use App\Http\Requests\BookingRequest;
+use Illuminate\Support\Facades\Storage;
 
 
 class BookingController extends Controller
@@ -32,51 +34,34 @@ class BookingController extends Controller
     /**
      * Display the booking form page
      */
-public function showForm()
-{
-    return view('booking', [
-        'availableDates' => $this->bookingService->getAvailableDates(30),
-        'unavailableSlots' => $this->bookingService->getUnavailableTimeSlots(),
-        'bookingTypes' => [
-            'tour' => 'Facility Tour (60 min)',
-            'assessment' => 'Care Assessment (90 min)',
-            'virtual' => 'Virtual Tour (45 min)'
-        ],
-        'relationships' => [
-            'spouse' => 'Spouse/Partner',
-            'child' => 'Child',
-            'sibling' => 'Sibling',
-            'other-relative' => 'Other Relative',
-            'friend' => 'Friend',
-            'self' => 'Self (Potential Resident)',
-            'professional' => 'Professional (Social Worker, Doctor, etc.)'
-        ]
-    ]);
-}
+    public function showForm()
+    {
+        $today = $this->bookingService->now()->startOfDay();
 
+        return view('booking', [
+            'services' => config('booking.services'),
+            'minDate' => $today->toDateString(),
+            'maxDate' => $today->copy()->addDays((int) config('booking.limits.max_days_advance'))->toDateString(),
+            'maxPhotos' => (int) config('booking.limits.max_photos'),
+        ]);
+    }
 
     /**
-     * Check availability for a specific date
+     * Open arrival windows for one date
      */
     public function checkAvailability(Request $request)
     {
-        $request->validate([
-            'date' => 'required|date',
-            'type' => 'nullable|in:tour,assessment,virtual'
-        ]);
+        $request->validate(['date' => 'required|date_format:Y-m-d']);
 
-        $date = Carbon::parse($request->date);
-        $type = $request->type;
-
-        $availableSlots = $this->bookingService->getAvailableTimeSlots($date, $type);
-        $isAvailable = !empty($availableSlots);
+        $date = $this->bookingService->parseDate($request->date);
+        $slots = $this->bookingService->getAvailableTimeSlots($date);
 
         return response()->json([
             'success' => true,
             'date' => $date->format('Y-m-d'),
-            'available_slots' => $availableSlots,
-            'is_available' => $isAvailable,
-            'formatted_date' => $date->format('l, F j, Y')
+            'formatted_date' => $date->format('l, F j, Y'),
+            'available_slots' => $slots,
+            'is_available' => ! empty($slots),
         ]);
     }
 
@@ -85,77 +70,57 @@ public function showForm()
      */
     public function submitBooking(BookingRequest $request)
     {
-        DB::beginTransaction();
+        $data = $request->validated();
+        $date = $this->bookingService->parseDate($data['appointment_date']);
+        $storedPhotos = [];
 
         try {
-            // Check availability
-            $date = Carbon::parse($request->appointment_date);
-            $isAvailable = $this->bookingService->checkTimeSlotAvailability(
-                $date,
-                $request->appointment_time,
-                $request->type
-            );
+            $booking = DB::transaction(function () use ($data, $date, $request, &$storedPhotos) {
+                // Re-check under a row lock so two visitors cannot take the last window
+                if (! $this->bookingService->checkTimeSlotAvailability($date, $data['appointment_time'], lock: true)) {
+                    throw new SlotUnavailable();
+                }
 
-            if (!$isAvailable) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'The selected time slot is no longer available. Please choose another time.',
-                    'errors' => ['appointment_time' => ['This time slot is no longer available.']]
-                ], 422);
+                $duplicate = Booking::where('email', $data['email'])
+                    ->whereDate('appointment_date', $date->toDateString())
+                    ->whereIn('status', ['pending', 'confirmed'])
+                    ->exists();
+
+                if ($duplicate) {
+                    throw new SlotUnavailable('You already have a booking on that date. Please pick another day or call us.', 'appointment_date');
+                }
+
+                $booking = Booking::create([
+                    'type' => $data['service'],
+                    'appointment_date' => $date->toDateString(),
+                    'appointment_time' => $data['appointment_time'],
+                    'first_name' => $data['first_name'],
+                    'last_name' => $data['last_name'],
+                    'email' => $data['email'],
+                    'phone' => $data['phone'],
+                    'address' => $data['address'],
+                    'city' => $data['city'],
+                    'zip' => $data['zip'],
+                    'job_description' => $data['job_description'],
+                ]);
+
+                // Photos may show the inside of a home: keep them on the private disk
+                foreach ($request->file('photos', []) as $photo) {
+                    $storedPhotos[] = $photo->store('booking_photos/' . $booking->booking_number, 'local');
+                }
+
+                if ($storedPhotos) {
+                    $booking->update(['photos' => $storedPhotos]);
+                }
+
+                return $booking;
+            });
+        } catch (SlotUnavailable $e) {
+            return $this->rejectBooking($request, $e->getMessage(), $e->field);
+        } catch (\Throwable $e) {
+            foreach ($storedPhotos as $path) {
+                Storage::disk('local')->delete($path);
             }
-
-            // Check for duplicate booking (same email, same day)
-            $existingBooking = Booking::where('email', $request->email)
-                ->whereDate('appointment_date', $date)
-                ->where('status', '!=', 'cancelled')
-                ->first();
-
-            if ($existingBooking) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'You already have a booking for this date. Please choose a different date or contact us.',
-                    'errors' => ['appointment_date' => ['You already have a booking for this date.']]
-                ], 422);
-            }
-
-            // Create the booking
-            $booking = Booking::create([
-                'type' => $request->type,
-                'appointment_date' => $date,
-                'appointment_time' => $request->appointment_time,
-                'first_name' => $request->first_name,
-                'last_name' => $request->last_name,
-                'email' => $request->email,
-                'phone' => $request->phone,
-                'relationship' => $request->relationship,
-                'resident_name' => $request->resident_name,
-                'attendees' => $request->attendees,
-                'special_requests' => $request->special_requests,
-                'status' => 'pending'
-            ]);
-
-            // Send confirmation emails
-            $this->emailService->sendBookingConfirmation($booking);
-            $this->emailService->sendAdminNotification($booking);
-
-            // Add to calendar (Google Calendar or similar)
-            // $calendarEvent = $this->calendarServiceInterface->createAppointmentEvent($booking);
-
-            // if ($calendarEvent) {
-            //     $booking->update(['calendar_event_id' => $calendarEvent['id']]);
-            // }
-
-            DB::commit();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Booking submitted successfully!',
-                'booking_id' => $booking->booking_number,
-                'redirect_url' => route('booking.confirm', $booking)
-            ]);
-
-        } catch (\Exception $e) {
-            DB::rollBack();
 
             // Do not log the message or request body: SQL errors embed bound values
             // (customer name, email, phone).
@@ -165,11 +130,33 @@ public function showForm()
                 'line' => $e->getLine(),
             ]);
 
-            return response()->json([
-                'success' => false,
-                'message' => 'An error occurred while processing your booking. Please try again or contact us.',
-            ], 500);
+            return $this->rejectBooking($request, 'Something went wrong while saving your booking. Please try again or call us.', null, 500);
         }
+
+        // Emails must never undo a saved booking
+        $this->emailService->sendBookingConfirmation($booking);
+        $this->emailService->sendAdminNotification($booking);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'booking_id' => $booking->booking_number,
+                'redirect_url' => route('booking.confirm', $booking),
+            ]);
+        }
+
+        return redirect()->route('booking.confirm', $booking);
+    }
+
+    private function rejectBooking(Request $request, string $message, ?string $field, int $status = 422)
+    {
+        $field ??= 'appointment_time';
+
+        if ($request->expectsJson()) {
+            return response()->json(['success' => false, 'message' => $message, 'errors' => [$field => [$message]]], $status);
+        }
+
+        return back()->withInput($request->except('photos'))->withErrors([$field => $message]);
     }
 
     /**
@@ -207,55 +194,47 @@ public function showForm()
             ], 400);
         }
 
-        DB::beginTransaction();
-
         try {
             $booking->cancel($request->reason);
-
-            // Remove from calendar
-            // if ($booking->calendar_event_id) {
-            //     $this->calendarServiceInterface->deleteEvent($booking->calendar_event_id);
-            // }
-
-            // Send cancellation emails
-            $this->emailService->sendCancellationNotification($booking, $request->reason);
-
-            DB::commit();
+        } catch (\Throwable $e) {
+            Log::error('Booking cancellation failed', [
+                'booking_id' => $booking->id,
+                'exception_class' => get_class($e),
+            ]);
 
             if (! $request->expectsJson()) {
-                return redirect()->route('booking.index')
-                    ->with('status', 'Your booking has been cancelled.');
+                return back()->with('error', 'We could not cancel the booking. Please call us.');
             }
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Booking cancelled successfully.',
-                'redirect_url' => route('booking.index')
-            ]);
-
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            Log::error('Booking cancellation failed: ' . $e->getMessage(), [
-                'booking_id' => $booking->id,
-                'reason' => $request->reason
-            ]);
 
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to cancel booking. Please contact us.'
             ], 500);
         }
+
+        // Emails must never undo a saved cancellation
+        $this->emailService->sendCancellationNotification($booking, $request->reason);
+
+        if (! $request->expectsJson()) {
+            return redirect()->route('booking.index')
+                ->with('status', 'Your booking has been cancelled.');
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Booking cancelled successfully.',
+            'redirect_url' => route('booking.index')
+        ]);
     }
 
     /**
-     * Reschedule a booking
+     * Reschedule a booking (JSON endpoint; the customer page does not expose it yet)
      */
     public function rescheduleBooking(Request $request, Booking $booking)
     {
         $request->validate([
-            'new_date' => 'required|date|after_or_equal:today',
-            'new_time' => 'required'
+            'new_date' => 'required|date_format:Y-m-d',
+            'new_time' => 'required|date_format:H:i',
         ]);
 
         if (!$booking->isUpcoming()) {
@@ -265,63 +244,30 @@ public function showForm()
             ], 400);
         }
 
-        $newDate = Carbon::parse($request->new_date);
-
-        // Check availability for new time slot
-        $isAvailable = $this->bookingService->checkTimeSlotAvailability(
-            $newDate,
-            $request->new_time,
-            $booking->type
-        );
-
-        if (!$isAvailable) {
-            return response()->json([
-                'success' => false,
-                'message' => 'The selected time slot is not available.'
-            ], 422);
-        }
-
-        DB::beginTransaction();
+        $newDate = $this->bookingService->parseDate($request->new_date);
+        $oldDate = $booking->appointment_date;
+        $oldTime = $booking->appointment_time;
 
         try {
-            $oldDate = $booking->appointment_date;
-            $oldTime = $booking->appointment_time;
+            DB::transaction(function () use ($booking, $newDate, $request) {
+                if (! $this->bookingService->checkTimeSlotAvailability($newDate, $request->new_time, lock: true)) {
+                    throw new SlotUnavailable('The selected time slot is not available.');
+                }
 
-            // Update booking
-            $booking->update([
-                'appointment_date' => $newDate,
-                'appointment_time' => $request->new_time,
-                'notes' => $booking->notes . "\nRescheduled from " .
-                          $oldDate->format('Y-m-d') . " " . $oldTime .
-                          " to " . $newDate->format('Y-m-d') . " " . $request->new_time
-            ]);
-
-            // Update calendar event
-            // if ($booking->calendar_event_id) {
-            //     $this->calendarServiceInterface->updateEvent($booking);
-            // }
-
-            // Send reschedule notification
-            $this->emailService->sendRescheduleNotification($booking, $oldDate, $oldTime);
-
-            DB::commit();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Booking rescheduled successfully.',
-                'booking' => [
-                    'date' => $booking->formatted_date,
-                    'time' => $booking->formatted_time
-                ]
-            ]);
-
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-            Log::error('Booking reschedule failed: ' . $e->getMessage(), [
+                $booking->update([
+                    'appointment_date' => $newDate->toDateString(),
+                    'appointment_time' => $request->new_time,
+                    'notes' => trim($booking->notes . "\nRescheduled from " . $booking->getOriginal('appointment_date')
+                        . ' ' . $booking->getOriginal('appointment_time') . ' to '
+                        . $newDate->toDateString() . ' ' . $request->new_time),
+                ]);
+            });
+        } catch (SlotUnavailable $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 422);
+        } catch (\Throwable $e) {
+            Log::error('Booking reschedule failed', [
                 'booking_id' => $booking->id,
-                'new_date' => $request->new_date,
-                'new_time' => $request->new_time
+                'exception_class' => get_class($e),
             ]);
 
             return response()->json([
@@ -329,33 +275,16 @@ public function showForm()
                 'message' => 'Failed to reschedule booking. Please contact us.'
             ], 500);
         }
-    }
 
-    /**
-     * Get booking details for admin view
-     */
-    public function getBookingDetails(Booking $booking)
-    {
+        $this->emailService->sendRescheduleNotification($booking, $oldDate, $oldTime);
+
         return response()->json([
             'success' => true,
+            'message' => 'Booking rescheduled successfully.',
             'booking' => [
-                'id' => $booking->id,
-                'booking_number' => $booking->booking_number,
-                'type' => $booking->type_label,
                 'date' => $booking->formatted_date,
                 'time' => $booking->formatted_time,
-                'duration' => $booking->duration,
-                'full_name' => $booking->full_name,
-                'email' => $booking->email,
-                'phone' => $booking->phone,
-                'relationship' => $booking->relationship,
-                'resident_name' => $booking->resident_name,
-                'attendees' => $booking->attendees,
-                'special_requests' => $booking->special_requests,
-                'status' => $booking->status,
-                'created_at' => $booking->created_at->format('M j, Y g:i A'),
-                'confirmed_at' => $booking->confirmed_at ? $booking->confirmed_at->format('M j, Y g:i A') : null
-            ]
+            ],
         ]);
     }
 }

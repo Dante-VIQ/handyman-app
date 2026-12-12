@@ -29,8 +29,8 @@ new class extends Component {
                     </div>
                     <div class="block">
                         <a href="/" class="block hover:opacity-90 transition-opacity">
-                            <h1 class="cormorant text-xl sm:text-2xl font-bold text-navy leading-tight">Amazing Palace</h1>
-                            <p class="text-xs font-semibold text-navy tracking-wider">ADULT FAMILY HOME</p>
+                            <h1 class="cormorant text-xl sm:text-2xl font-bold text-navy leading-tight">{{ config('business.short_name') }}</h1>
+                            <p class="text-xs font-semibold text-navy tracking-wider">HANDYMAN &amp; HOME REPAIR</p>
                         </a>
                     </div>
                 </div>

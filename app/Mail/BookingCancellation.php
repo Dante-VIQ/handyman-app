@@ -3,56 +3,35 @@
 namespace App\Mail;
 
 use App\Models\Booking;
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
-use Illuminate\Queue\SerializesModels;
 
-class BookingCancellation extends Mailable
+class BookingCancellation extends BookingMessage
 {
-    use Queueable, SerializesModels;
-
-    public $booking;
-    public $reason;
-    public $isAdmin;
-    public $cancellationDetails;
-
-    public function __construct(Booking $booking, ?string $reason = null, bool $isAdmin = false)
+    public function __construct(Booking $booking, public ?string $reason = null, public bool $isAdmin = false)
     {
-        $this->booking = $booking;
-        $this->reason = $reason;
-        $this->isAdmin = $isAdmin;
-        $this->cancellationDetails = $this->prepareCancellationDetails();
+        parent::__construct($booking);
     }
 
     public function build()
     {
+        $b = $this->booking;
+        $details = $this->jobDetails() + ['Reason' => $this->reason ?: 'Not given'];
+
         if ($this->isAdmin) {
-            $subject = "Booking Cancelled: {$this->booking->booking_number} - {$this->booking->full_name}";
-            $view = 'emails.admin.booking-cancellation';
-        } else {
-            $subject = "Amazing Palace - Booking Cancellation Confirmation";
-            $view = 'emails.booking.cancellation';
+            return $this->render_(
+                "Booking cancelled: {$b->booking_number} - {$b->full_name}",
+                'A customer cancelled a booking',
+                "{$b->full_name} ({$b->phone}) cancelled this booking.",
+                $details,
+            );
         }
 
-        return $this->subject($subject)
-                    ->view($view)
-                    ->with([
-                        'booking' => $this->booking,
-                        'reason' => $this->reason,
-                        'details' => $this->cancellationDetails,
-                        'isAdmin' => $this->isAdmin
-                    ]);
-    }
-
-    private function prepareCancellationDetails()
-    {
-        return [
-            'Booking Number' => $this->booking->booking_number,
-            'Original Appointment' => "{$this->booking->formatted_date} at {$this->booking->formatted_time}",
-            'Type' => $this->booking->type_label,
-            'Cancelled By' => $this->booking->full_name,
-            'Cancellation Time' => now()->format('M j, Y g:i A'),
-            'Reason' => $this->reason ?? 'Not specified'
-        ];
+        return $this->render_(
+            config('business.short_name') . ' booking cancelled',
+            'Your booking is cancelled',
+            "Hi {$b->first_name}, your booking has been cancelled.",
+            $details,
+            route('booking.index'),
+            'Book another time',
+        );
     }
 }
