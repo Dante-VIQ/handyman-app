@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(prepend: [\App\Http\Middleware\CanonicalHost::class],
             append: [\App\Http\Middleware\AgentFriendlyResponses::class]);
+        // Stateless read-only JSON-RPC endpoint for AI agents: no session, no cookies
+        $middleware->validateCsrfTokens(except: ['mcp']);
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,

@@ -185,7 +185,9 @@
                 </div>
                 <p class="mt-4 text-sm">Reliable, local, and fully insured. We treat your home like our own.</p>
                 <div class="flex gap-4 mt-5 text-amber-300 text-xl">
-                    <i class="fab fa-facebook"></i> <i class="fab fa-instagram"></i> <i class="fab fa-linkedin"></i>
+                    @foreach (config('business.same_as') as $profile)
+                        <a href="{{ $profile }}" rel="me noopener" target="_blank" class="hover:text-white" aria-label="{{ parse_url($profile, PHP_URL_HOST) }}"><i class="fas fa-external-link-alt"></i></a>
+                    @endforeach
                 </div>
             </div>
             <div>

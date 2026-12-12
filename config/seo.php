@@ -14,6 +14,8 @@ return [
         'ai-train' => env('SEO_SIGNAL_AI_TRAIN', false),
     ],
 
+    'mcp_version' => '1.0.0',
+
     // Allow AI assistants and AI search to read the public pages.
     // Set false to ask them not to (this does not affect Google/Bing ranking).
     'allow_ai_crawlers' => env('SEO_ALLOW_AI_CRAWLERS', true),
