@@ -52,3 +52,37 @@ it('renders one business schema on the home page without invented ratings', func
 it('marks private pages noindex', function () {
     get('/login')->assertOk()->assertSee('noindex', false);
 });
+
+it('declares content signals in robots.txt', function () {
+    get('/robots.txt')->assertOk()->assertSee('Content-Signal: search=yes, ai-input=yes, ai-train=no', false);
+});
+
+it('puts lastmod dates on sitemap entries', function () {
+    expect(get('/sitemap.xml')->getContent())->toMatch('/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/');
+});
+
+it('serves markdown to agents that ask for it', function () {
+    $r = get('/', ['Accept' => 'text/markdown'])->assertOk();
+
+    expect($r->headers->get('Content-Type'))->toStartWith('text/markdown')
+        ->and($r->getContent())->not->toContain('<div');
+});
+
+it('serves html by default and sends Link headers', function () {
+    $r = get('/')->assertOk();
+
+    expect($r->headers->get('Content-Type'))->toStartWith('text/html')
+        ->and($r->headers->get('Link'))->toContain('/llms.txt')
+        ->and($r->headers->get('Vary'))->toContain('Accept');
+});
+
+it('links terms and privacy pages from the footer and serves them', function () {
+    get('/')->assertSee(route('legal.terms'), false)->assertSee(route('legal.privacy'), false);
+    get('/terms')->assertOk();
+    get('/privacy')->assertOk();
+});
+
+it('describes services and FAQs with their own schema types', function () {
+    expect(get('/')->getContent())->toContain('"@type":"Service"');
+    expect(get('/services/plumbing')->getContent())->toContain('FAQPage');
+});

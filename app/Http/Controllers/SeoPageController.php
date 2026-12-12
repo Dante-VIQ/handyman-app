@@ -24,4 +24,14 @@ class SeoPageController extends Controller
             'services' => config('services_catalog'),
         ]);
     }
+
+    public function terms()
+    {
+        return view('seo.terms');
+    }
+
+    public function privacy()
+    {
+        return view('seo.privacy');
+    }
 }

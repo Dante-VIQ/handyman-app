@@ -5,6 +5,15 @@ return [
     'google_site_verification' => env('GOOGLE_SITE_VERIFICATION', 'k5pI9JSyx2tyMJAqzBHh0iHRg1L6AjXWR5FwU6Dhe0w'),
     'bing_site_verification' => env('BING_SITE_VERIFICATION'),
 
+    // Content-Signal (contentsignals.org) declared in robots.txt:
+    // search = may be indexed for search; ai-input = may be used as live
+    // input to AI answers; ai-train = may be used to train AI models.
+    'content_signals' => [
+        'search' => env('SEO_SIGNAL_SEARCH', true),
+        'ai-input' => env('SEO_SIGNAL_AI_INPUT', true),
+        'ai-train' => env('SEO_SIGNAL_AI_TRAIN', false),
+    ],
+
     // Allow AI assistants and AI search to read the public pages.
     // Set false to ask them not to (this does not affect Google/Bing ranking).
     'allow_ai_crawlers' => env('SEO_ALLOW_AI_CRAWLERS', true),
