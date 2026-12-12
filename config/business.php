@@ -27,5 +27,5 @@ return [
 
     // Verified profile URLs (Google Business Profile, Facebook, Yelp...), comma separated.
     // Only list pages that really exist: wrong sameAs links hurt entity matching.
-    'same_as' => array_values(array_filter(array_map('trim', explode(',', env('BUSINESS_SAME_AS', ''))))),
+    'same_as' => array_values(array_filter(array_map('trim', explode(',', env('BUSINESS_SAME_AS', ''))), fn ($u) => str_starts_with($u, 'https://'))),
 ];

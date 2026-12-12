@@ -86,3 +86,45 @@ it('describes services and FAQs with their own schema types', function () {
     expect(get('/')->getContent())->toContain('"@type":"Service"');
     expect(get('/services/plumbing')->getContent())->toContain('FAQPage');
 });
+
+it('does not block AI crawlers in robots.txt', function () {
+    $body = get('/robots.txt')->getContent();
+
+    foreach (['GPTBot', 'ClaudeBot', 'Google-Extended'] as $bot) {
+        expect($body)->toContain("User-agent: $bot\nContent-Signal:");
+    }
+    expect($body)->not->toContain("Disallow: /\n");
+});
+
+it('publishes an MCP server card', function () {
+    $card = get('/.well-known/mcp/server-card.json')->assertOk()->json();
+
+    expect($card['name'])->not->toBeEmpty()
+        ->and($card['version'])->not->toBeEmpty()
+        ->and($card['endpoint'])->toBe(route('mcp'))
+        ->and($card['capabilities'])->toHaveKey('tools');
+});
+
+it('answers MCP initialize, tools/list and tools/call without a CSRF token', function () {
+    $post = fn (array $m) => $this->postJson('/mcp', ['jsonrpc' => '2.0'] + $m);
+
+    $post(['id' => 1, 'method' => 'initialize'])->assertOk()->assertJsonPath('result.serverInfo.version', '1.0.0');
+    $names = collect($post(['id' => 2, 'method' => 'tools/list'])->json('result.tools'))->pluck('name');
+    expect($names)->toContain('check_availability', 'list_services', 'get_business_info');
+
+    $post(['id' => 3, 'method' => 'tools/call', 'params' => ['name' => 'check_availability', 'arguments' => ['date' => 'nope']]])
+        ->assertJsonPath('result.isError', true);
+    $post(['id' => 4, 'method' => 'tools/call', 'params' => ['name' => 'list_services']])
+        ->assertJsonPath('result.content.0.type', 'text');
+    $post(['id' => 5, 'method' => 'nope'])->assertJsonPath('error.code', -32601);
+});
+
+it('emits LocalBusiness as its own top-level JSON-LD node', function () {
+    expect(get('/')->getContent())->toMatch('/\{"@context":"https:\/\/schema.org","@type":\["HomeAndConstructionBusiness","LocalBusiness"\]/');
+});
+
+it('includes sameAs links when profiles are configured', function () {
+    config(['business.same_as' => ['https://www.facebook.com/example']]);
+
+    expect(get('/')->getContent())->toContain('"sameAs":["https://www.facebook.com/example"]');
+});

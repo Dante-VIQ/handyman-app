@@ -70,27 +70,22 @@ class SitemapController extends Controller
 
         $lines = ['User-agent: *', 'Content-Signal: ' . $signal, 'Allow: /', ...$private, ''];
 
-        // AI crawlers. Bots that fetch pages to answer a user (search / assistants)
-        // follow the ai-input signal; bots that collect training data follow ai-train.
-        $answer = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
-        $train = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+        // AI crawlers are allowed to read the site. How the content may be USED
+        // (search, live AI answers, training) is stated by Content-Signal above
+        // rather than by blocking, so the business stays visible to AI assistants.
+        $bots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
+            'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
         $allowAi = (bool) config('seo.allow_ai_crawlers', true);
-        $groups = [
-            [$answer, $allowAi && config('seo.content_signals.ai-input')],
-            [$train, $allowAi && config('seo.content_signals.ai-train')],
-        ];
-        foreach ($groups as [$bots, $allowed]) {
-            foreach ($bots as $bot) {
-                $lines[] = 'User-agent: ' . $bot;
-                $lines[] = 'Content-Signal: ' . $signal;
-                if ($allowed) {
-                    $lines[] = 'Allow: /';
-                    array_push($lines, ...$private);
-                } else {
-                    $lines[] = 'Disallow: /';
-                }
-                $lines[] = '';
+        foreach ($bots as $bot) {
+            $lines[] = 'User-agent: ' . $bot;
+            $lines[] = 'Content-Signal: ' . $signal;
+            if ($allowAi) {
+                $lines[] = 'Allow: /';
+                array_push($lines, ...$private);
+            } else {
+                $lines[] = 'Disallow: /';
             }
+            $lines[] = '';
         }
 
         $lines[] = 'Sitemap: ' . url('/sitemap.xml');
@@ -108,6 +103,7 @@ class SitemapController extends Controller
             $out[] = '- Email: ' . $b['email'];
         }
         $out[] = '- Book online: ' . route('booking.index');
+        $out[] = '- MCP server card: ' . url('/.well-known/mcp/server-card.json');
         $out[] = '';
         $out[] = '## Services';
         foreach (config('services_catalog', []) as $slug => $s) {

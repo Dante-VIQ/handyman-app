@@ -40,7 +40,7 @@
     $id = rtrim(url('/'), '/') . '/#business';
     $graph = [
         [
-            '@type' => 'HomeAndConstructionBusiness',
+            '@type' => ['HomeAndConstructionBusiness', 'LocalBusiness'],
             '@id' => $id,
             'name' => config('business.name'),
             'url' => url('/'),
@@ -80,4 +80,6 @@
     $graph = array_merge($graph, $serviceNodes);
     $graph[0] = array_filter($graph[0], fn ($v) => $v !== null && $v !== []);
 @endphp
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@foreach ($graph as $node)
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org'] + $node, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
+@endforeach
