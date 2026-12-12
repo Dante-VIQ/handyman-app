@@ -191,35 +191,46 @@
             <div>
                 <h4 class="text-white font-semibold text-lg">Quick links</h4>
                 <ul class="mt-4 space-y-2 text-sm">
-                    <li><a href="/service" class="hover:text-amber-300">Services</a></li>
-                    <li><a href="/about" class="hover:text-amber-300">About us</a></li>
-                    <li><a href="/gallery" class="hover:text-amber-300">Gallery</a></li>
-                    <li><a href="/contact" class="hover:text-amber-300">Contact</a></li>
+                    <li><a href="{{ route('all-services') }}" class="hover:text-amber-300">Services</a></li>
+                    <li><a href="{{ route('service-area') }}" class="hover:text-amber-300">Service area</a></li>
+                    <li><a href="{{ route('all-about') }}" class="hover:text-amber-300">About us</a></li>
+                    <li><a href="{{ route('gallery') }}" class="hover:text-amber-300">Gallery</a></li>
+                    <li><a href="{{ route('contact') }}" class="hover:text-amber-300">Contact</a></li>
+                    <li><a href="{{ route('booking.index') }}" class="hover:text-amber-300">Book online</a></li>
+                    <li><a href="{{ route('legal.terms') }}" class="hover:text-amber-300">Terms of service</a></li>
+                    <li><a href="{{ route('legal.privacy') }}" class="hover:text-amber-300">Privacy policy</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="text-white font-semibold text-lg">Contact</h4>
                 <ul class="mt-4 space-y-2 text-sm">
-                    <li><i class="fas fa-phone-alt mr-2 text-amber-400"></i> +1 (202) 460 1753</li>
-                    <li><i class="fas fa-envelope mr-2 text-amber-400"></i>gbhandymanllc@yahoo.com</li>
-                    <li><i class="fas fa-map-pin mr-2 text-amber-400"></i> Seattle, WA</li>
+                    <li><i class="fas fa-phone-alt mr-2 text-amber-400"></i> <a href="tel:{{ config('business.phone_e164') }}">{{ config('business.phone') }}</a></li>
+                    @if (config('business.email'))
+                        <li><i class="fas fa-envelope mr-2 text-amber-400"></i><a href="mailto:{{ config('business.email') }}">{{ config('business.email') }}</a></li>
+                    @endif
+                    <li><i class="fas fa-map-pin mr-2 text-amber-400"></i> {{ config('business.city') }}, {{ config('business.region') }}</li>
                 </ul>
             </div>
             <div>
                 <h4 class="text-white font-semibold text-lg">Hours</h4>
                 <ul class="mt-4 space-y-2 text-sm">
-                    <li>Mon-Fri: 8am – 8pm</li>
-                    <li>Sat: 9am – 5pm</li>
-                    <li>Sun: emergency only</li>
+                    @foreach ([['Mon-Fri', 1], ['Sat', 6]] as [$label, $iso])
+                        @php($st = config("booking.slots.$iso"))
+                        @if ($st)
+                            <li>{{ $label }}: {{ \Carbon\Carbon::createFromFormat('H:i', $st[0])->format('g a') }} – {{ \Carbon\Carbon::createFromFormat('H:i', end($st))->addMinutes((int) config('booking.window_minutes'))->format('g a') }}</li>
+                        @endif
+                    @endforeach
+                    <li>Sun: closed</li>
                 </ul>
             </div>
         </div>
         <div class="max-w-7xl mx-auto px-5 border-t border-gray-800 mt-12 pt-6 text-sm text-center text-gray-500">
-            © 2026 GB Handyman. All rights reserved. • Company #12345678
+            © {{ date('Y') }} {{ config('business.name') }}. All rights reserved.
         </div>
     </footer>
 
     @livewireScripts()
+    @include('partials.webmcp')
     @stack('scripts')
 
     <!-- Swiper JS -->

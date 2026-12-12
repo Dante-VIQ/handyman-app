@@ -24,6 +24,19 @@
 
     $areas = collect(config('seo.cities', []))->map(fn ($c) => ['@type' => 'City', 'name' => $c['name'] . ', WA'])->values()->all();
 
+    $serviceNodes = [];
+    foreach (config('services_catalog', []) as $slug => $svc) {
+        $serviceNodes[] = [
+            '@type' => 'Service',
+            '@id' => route('seo.service', $slug) . '#service',
+            'name' => $svc['name'],
+            'description' => $svc['description'],
+            'url' => route('seo.service', $slug),
+            'provider' => ['@id' => rtrim(url('/'), '/') . '/#business'],
+            'areaServed' => $areas,
+        ];
+    }
+
     $id = rtrim(url('/'), '/') . '/#business';
     $graph = [
         [
@@ -47,6 +60,13 @@
             'areaServed' => $areas,
             'openingHoursSpecification' => $hours,
             'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Services', 'itemListElement' => $services],
+            'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer service',
+                'telephone' => config('business.phone_e164'),
+                'areaServed' => 'US-WA',
+                'availableLanguage' => 'English',
+            ],
             'sameAs' => config('business.same_as') ?: null,
         ],
         [
@@ -57,6 +77,7 @@
             'publisher' => ['@id' => $id],
         ],
     ];
+    $graph = array_merge($graph, $serviceNodes);
     $graph[0] = array_filter($graph[0], fn ($v) => $v !== null && $v !== []);
 @endphp
 <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>

@@ -18,31 +18,39 @@ class SitemapController extends Controller
 
     public function index(): Response
     {
+        $views = resource_path('views');
+        $catalog = config_path('services_catalog.php');
+        $seo = config_path('seo.php');
+
+        // url => file whose last change means the page changed
         $urls = [
-            url('/'),
-            route('all-services'),
-            route('all-about'),
-            route('service-area'),
-            route('contact'),
-            route('gallery'),
-            route('booking.index'),
+            url('/') => $views . '/new.blade.php',
+            route('all-services') => $views . '/services/show.blade.php',
+            route('all-about') => $views . '/all-about.blade.php',
+            route('service-area') => $views . '/service.blade.php',
+            route('contact') => $views . '/facility.blade.php',
+            route('gallery') => $views . '/gallery.blade.php',
+            route('booking.index') => $views . '/booking.blade.php',
+            route('legal.terms') => $views . '/seo/terms.blade.php',
+            route('legal.privacy') => $views . '/seo/privacy.blade.php',
         ];
 
         foreach (array_keys(config('services_catalog', [])) as $slug) {
-            $urls[] = route('seo.service', $slug);
+            $urls[route('seo.service', $slug)] = $catalog;
         }
         foreach (config('seo.cities', []) as $slug => $city) {
             if (self::cityIsIndexable($city)) {
-                $urls[] = route('seo.city', $slug);
+                $urls[route('seo.city', $slug)] = $seo;
             }
         }
 
-        // lastmod is omitted on purpose: a fake "today" on every URL teaches
-        // search engines to ignore the field.
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
             . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-        foreach (array_unique($urls) as $u) {
-            $xml .= '  <url><loc>' . htmlspecialchars($u, ENT_XML1) . "</loc></url>\n";
+        foreach ($urls as $u => $file) {
+            $mtime = is_file($file) ? filemtime($file) : null;
+            $xml .= '  <url><loc>' . htmlspecialchars($u, ENT_XML1) . '</loc>'
+                . ($mtime ? '<lastmod>' . gmdate('Y-m-d', $mtime) . '</lastmod>' : '')
+                . "</url>\n";
         }
         $xml .= '</urlset>' . "\n";
 
@@ -51,31 +59,38 @@ class SitemapController extends Controller
 
     public function robots(): Response
     {
-        $lines = [
-            'User-agent: *',
-            'Disallow: /admin/',
-            'Disallow: /Admin/',
-            'Disallow: /analysis',
-            'Disallow: /dashboard',
-            'Disallow: /profile',
-            'Disallow: /login',
-            'Disallow: /register',
-            'Disallow: /forgot-password',
-            'Disallow: /reset-password',
-            'Disallow: /verify-email',
-            'Disallow: /booking/confirm/',
-            'Disallow: /qr',
-            '',
+        $signal = collect(config('seo.content_signals', []))
+            ->map(fn ($v, $k) => $k . '=' . ($v ? 'yes' : 'no'))->implode(', ');
+
+        $private = [
+            'Disallow: /admin/', 'Disallow: /Admin/', 'Disallow: /analysis', 'Disallow: /dashboard',
+            'Disallow: /profile', 'Disallow: /login', 'Disallow: /register', 'Disallow: /forgot-password',
+            'Disallow: /reset-password', 'Disallow: /verify-email', 'Disallow: /booking/confirm/', 'Disallow: /qr',
         ];
 
-        // Explicit rules for AI assistants / AI search crawlers.
-        $ai = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
-            'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
-        $allow = (bool) config('seo.allow_ai_crawlers', true);
-        foreach ($ai as $bot) {
-            $lines[] = 'User-agent: ' . $bot;
-            $lines[] = $allow ? 'Allow: /' : 'Disallow: /';
-            $lines[] = '';
+        $lines = ['User-agent: *', 'Content-Signal: ' . $signal, 'Allow: /', ...$private, ''];
+
+        // AI crawlers. Bots that fetch pages to answer a user (search / assistants)
+        // follow the ai-input signal; bots that collect training data follow ai-train.
+        $answer = ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'];
+        $train = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+        $allowAi = (bool) config('seo.allow_ai_crawlers', true);
+        $groups = [
+            [$answer, $allowAi && config('seo.content_signals.ai-input')],
+            [$train, $allowAi && config('seo.content_signals.ai-train')],
+        ];
+        foreach ($groups as [$bots, $allowed]) {
+            foreach ($bots as $bot) {
+                $lines[] = 'User-agent: ' . $bot;
+                $lines[] = 'Content-Signal: ' . $signal;
+                if ($allowed) {
+                    $lines[] = 'Allow: /';
+                    array_push($lines, ...$private);
+                } else {
+                    $lines[] = 'Disallow: /';
+                }
+                $lines[] = '';
+            }
         }
 
         $lines[] = 'Sitemap: ' . url('/sitemap.xml');
@@ -104,6 +119,8 @@ class SitemapController extends Controller
         $out[] = '- [About](' . route('all-about') . ')';
         $out[] = '- [Gallery](' . route('gallery') . ')';
         $out[] = '- [Contact](' . route('contact') . ')';
+        $out[] = '- [Terms of service](' . route('legal.terms') . ')';
+        $out[] = '- [Privacy policy](' . route('legal.privacy') . ')';
         $out[] = '';
         $out[] = '## Areas served';
         $out[] = implode(', ', array_map(fn ($c) => $c['name'], config('seo.cities', []))) . ' (Western Washington).';
