@@ -7,107 +7,10 @@
 @section('meta_keywords', 'contact handyman, handyman phone number, handyman Kent WA, free estimate handyman, handyman
     near me, local handyman')
 @section('canonical', route('contact'))
-
 @push('schema')
-    <script type="application/ld+json">
-@php
-$contactBusinessSchema = [
-    "@context" => "https://schema.org",
-    "@type" => "LocalBusiness",
-    "name" => "GB Handyman Solutions LLC",
-    "url" => "https://www.gbhandyman.com",
-    "logo" => "https://www.gbhandyman.com/images/logo.png",
-    "image" => "https://www.gbhandyman.com/images/shop-front.jpg",
-    "description" => "Professional handyman services serving Kent and 20+ cities across Western Washington. Family owned since 2012.",
-    "address" => [
-        "@type" => "PostalAddress",
-        "streetAddress" => "6249 S 242nd Place, Bldg 8 Apt 203",
-        "addressLocality" => "Kent",
-        "addressRegion" => "WA",
-        "postalCode" => "98032",
-        "addressCountry" => "US"
-    ],
-    "geo" => [
-        "@type" => "GeoCoordinates",
-        "latitude" => 47.3809,
-        "longitude" => -122.2348
-    ],
-    "telephone" => "+12024601753",
-    "email" => "gbhandymanllc@yahoo.com",
-    "openingHoursSpecification" => [
-        [
-            "@type" => "OpeningHoursSpecification",
-            "dayOfWeek" => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens" => "07:00",
-            "closes" => "19:00"
-        ],
-        [
-            "@type" => "OpeningHoursSpecification",
-            "dayOfWeek" => "Saturday",
-            "opens" => "08:00",
-            "closes" => "16:00"
-        ]
-    ],
-    "priceRange" => "$$",
-    "contactPoint" => [
-        "@type" => "ContactPoint",
-        "telephone" => "+12024601753",
-        "contactType" => "customer service",
-        "email" => "gbhandymanllc@yahoo.com",
-        "availableLanguage" => ["English", "Spanish"]
-    ],
-    "sameAs" => [
-        "https://www.facebook.com/gbhandyman",
-        "https://www.instagram.com/gbhandyman",
-        "https://www.yelp.com/biz/gb-handyman-solutions-kent"
-    ],
-    "hasMap" => "https://maps.google.com/?q=6249+S+242nd+Pl+Kent+WA",
-    "areaServed" => [
-        ["@type" => "City", "name" => "Kent"],
-        ["@type" => "City", "name" => "Auburn"],
-        ["@type" => "City", "name" => "Seattle"],
-        ["@type" => "City", "name" => "Tacoma"],
-        ["@type" => "City", "name" => "Olympia"],
-        ["@type" => "City", "name" => "Bellevue"],
-        ["@type" => "City", "name" => "Redmond"],
-        ["@type" => "City", "name" => "Kirkland"],
-        ["@type" => "City", "name" => "Bothell"],
-        ["@type" => "City", "name" => "Issaquah"],
-        ["@type" => "City", "name" => "Federal Way"],
-        ["@type" => "City", "name" => "Puyallup"],
-        ["@type" => "City", "name" => "Everett"],
-        ["@type" => "City", "name" => "Lacey"],
-        ["@type" => "City", "name" => "Bremerton"],
-        ["@type" => "City", "name" => "Gig Harbor"]
-    ]
-];
-
-$breadcrumbSchema = [
-    "@context" => "https://schema.org",
-    "@type" => "BreadcrumbList",
-    "itemListElement" => [
-        [
-            "@type" => "ListItem",
-            "position" => 1,
-            "name" => "Home",
-            "item" => "https://www.gbhandyman.com"
-        ],
-        [
-            "@type" => "ListItem",
-            "position" => 2,
-            "name" => "Contact",
-            "item" => "https://www.gbhandyman.com/contact"
-        ]
-    ]
-];
-@endphp
-{!! json_encode($contactBusinessSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
-</script>
-
-    <script type="application/ld+json">
-{!! json_encode($breadcrumbSchema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
-</script>
+    @include('partials.schema-breadcrumb', ['crumbs' => ['Home' => url('/'), 'Contact' => route('contact')]])
 @endpush
+
 
 @section('content')
    @include('facility')

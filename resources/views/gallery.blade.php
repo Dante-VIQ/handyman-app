@@ -59,8 +59,8 @@ foreach ($galleryItems as $index => $item) {
         "@type" => "ImageObject",
         "name" => $item['name'],
         "description" => $item['description'],
-        "contentUrl" => "https://www.gbhandyman.com/images/gallery/" . $item['image'],
-        "thumbnailUrl" => "https://www.gbhandyman.com/images/gallery/thumbnails/" . $item['image'],
+        "contentUrl" => url('/') . "/images/gallery/" . $item['image'],
+        "thumbnailUrl" => url('/') . "/images/gallery/thumbnails/" . $item['image'],
         "uploadDate" => "2025-" . str_pad($index + 1, 2, '0', STR_PAD_LEFT) . "-15",
         "keywords" => $item['keywords']
     ];
@@ -69,14 +69,14 @@ foreach ($galleryItems as $index => $item) {
 $gallerySchema = [
     "@context" => "https://schema.org",
     "@type" => "ImageGallery",
-    "@id" => "https://www.gbhandyman.com/gallery#gallery",
+    "@id" => url('/') . "/gallery#gallery",
     "name" => "GB Handyman Solutions Project Gallery",
     "description" => "Before and after photos of home renovation projects in Western Washington. See our bathroom remodels, flooring installations, kitchen renovations, and more.",
-    "url" => "https://www.gbhandyman.com/gallery",
-    "image" => "https://www.gbhandyman.com/images/gallery-hero.jpg",
+    "url" => url('/') . "/gallery",
+    "image" => url('/') . "/images/gallery-hero.jpg",
     "author" => [
         "@type" => "LocalBusiness",
-        "@id" => "https://www.gbhandyman.com/#business"
+        "@id" => url('/') . "/#business"
     ],
     "about" => [
         "@type" => "Service",
@@ -93,13 +93,13 @@ $breadcrumbSchema = [
             "@type" => "ListItem",
             "position" => 1,
             "name" => "Home",
-            "item" => "https://www.gbhandyman.com"
+            "item" => url('/')
         ],
         [
             "@type" => "ListItem",
             "position" => 2,
             "name" => "Gallery",
-            "item" => "https://www.gbhandyman.com/gallery"
+            "item" => url('/') . "/gallery"
         ]
     ]
 ];

@@ -38,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
     {
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
+            // Links, canonicals and the sitemap always use the APP_URL host
+            URL::forceRootUrl(config('app.url'));
         }
 
         // Public forms send email and write to the database: limit abuse per IP
