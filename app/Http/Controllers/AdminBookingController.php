@@ -3,75 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
-use App\Models\Service;
+use App\Services\BookingService;
+use App\Services\EmailService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
+/**
+ * Staff-only. Routes are registered inside the auth + verified + role:master|engineer group.
+ */
 class AdminBookingController extends Controller
 {
-    public function __construct()
-    {
-        // Add admin middleware if you have authentication
-        // $this->middleware('auth');
-        // $this->middleware('admin');
+    private const STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
+
+    public function __construct(
+        private BookingService $bookingService,
+        private EmailService $emailService,
+    ) {
     }
 
     public function index(Request $request)
     {
-        $query = Booking::latest();
+        $filters = $request->validate([
+            'search' => 'nullable|string|max:100',
+            'status' => ['nullable', Rule::in(array_merge(['all'], self::STATUSES))],
+            'service' => ['nullable', Rule::in(array_merge(['all'], array_keys(config('booking.services'))))],
+            'date_from' => 'nullable|date_format:Y-m-d',
+            'date_to' => 'nullable|date_format:Y-m-d',
+        ]);
 
-        // Search functionality
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('booking_reference', 'LIKE', "%{$search}%")
-                  ->orWhere('first_name', 'LIKE', "%{$search}%")
-                  ->orWhere('last_name', 'LIKE', "%{$search}%")
-                  ->orWhere('phone', 'LIKE', "%{$search}%")
-                  ->orWhere('email', 'LIKE', "%{$search}%")
-                  ->orWhere('pickup_address', 'LIKE', "%{$search}%")
-                  ->orWhere('dropoff_address', 'LIKE', "%{$search}%");
-            });
+        $bookings = $this->filteredQuery($filters)
+            ->orderByDesc('appointment_date')->orderBy('appointment_time')
+            ->paginate(20)->withQueryString();
+
+        $statusCounts = ['all' => Booking::count()];
+        foreach (self::STATUSES as $status) {
+            $statusCounts[$status] = Booking::where('status', $status)->count();
         }
 
-        // Filter by status
-        if ($request->has('status') && $request->status !== 'all') {
-            $query->where('status', $request->status);
-        }
-
-        // Filter by date range
-        if ($request->has('date_from') && $request->date_from) {
-            $query->whereDate('pickup_datetime', '>=', $request->date_from);
-        }
-
-        if ($request->has('date_to') && $request->date_to) {
-            $query->whereDate('pickup_datetime', '<=', $request->date_to);
-        }
-
-        // Filter by service type
-        if ($request->has('service_type') && $request->service_type !== 'all') {
-            $query->where('service_type', $request->service_type);
-        }
-
-        $bookings = $query->paginate(20);
-
-        // Get counts for status badges
-        $statusCounts = [
-            'all' => Booking::count(),
-            'pending' => Booking::where('status', 'pending')->count(),
-            'confirmed' => Booking::where('status', 'confirmed')->count(),
-            'completed' => Booking::where('status', 'completed')->count(),
-            'cancelled' => Booking::where('status', 'cancelled')->count(),
-        ];
-
-        // Get unique service types for filter
-        $serviceTypes = Service::select('title')
-            ->distinct()
-            ->pluck('title')
-            ->filter()
-            ->values();
-
-        return view('admin.bookings.index', compact('bookings', 'statusCounts', 'serviceTypes'));
+        return view('admin.bookings.index', [
+            'bookings' => $bookings,
+            'statusCounts' => $statusCounts,
+            'services' => config('booking.services'),
+            'filters' => $filters,
+        ]);
     }
 
     public function show(Booking $booking)
@@ -81,156 +56,139 @@ class AdminBookingController extends Controller
 
     public function edit(Booking $booking)
     {
-        return view('admin.bookings.edit', compact('booking'));
+        return view('admin.bookings.edit', [
+            'booking' => $booking,
+            'statuses' => self::STATUSES,
+        ]);
     }
 
     public function update(Request $request, Booking $booking)
     {
-        $validated = $request->validate([
-            'status' => 'required|in:pending,confirmed,completed,cancelled',
-            'driver_name' => 'nullable|string|max:100',
-            'driver_phone' => 'nullable|string|max:20',
-            'vehicle_number' => 'nullable|string|max:20',
-            'actual_cost' => 'nullable|numeric|min:0',
-            'notes' => 'nullable|string|max:500',
+        $data = $request->validate([
+            'status' => ['required', Rule::in(self::STATUSES)],
+            'notes' => 'nullable|string|max:2000',
         ]);
 
-        // Log status changes
-        if ($booking->status !== $request->status) {
-            Log::info("Booking status changed: {$booking->booking_reference} from {$booking->status} to {$request->status}");
-        }
+        $previous = $booking->status;
+        $booking->notes = $data['notes'] ?? null;
+        $booking->save();
 
-        $booking->update($validated);
+        if ($data['status'] !== $previous) {
+            match ($data['status']) {
+                'confirmed' => $booking->confirm(),
+                'cancelled' => $booking->cancel('Cancelled by staff'),
+                default => $booking->update(['status' => $data['status']]),
+            };
 
-        // If you want to send status update emails to customers
-        if ($request->status === 'confirmed' && $booking->email) {
-            // You can create a BookingConfirmed mail class
-            // Mail::to($booking->email)->send(new BookingConfirmed($booking));
+            // Tell the customer about the two changes that matter to them
+            if ($data['status'] === 'confirmed') {
+                $this->emailService->sendConfirmedNotification($booking);
+            } elseif ($data['status'] === 'cancelled') {
+                $this->emailService->sendCancellationNotification($booking, 'Cancelled by staff');
+            }
         }
 
         return redirect()->route('admin.bookings.show', $booking)
-            ->with('success', 'Booking updated successfully.');
+            ->with('success', 'Booking updated.');
     }
 
     public function destroy(Booking $booking)
     {
+        foreach ($booking->photos ?? [] as $path) {
+            Storage::disk('local')->delete($path);
+        }
+
         $booking->delete();
 
-        Log::info("Booking deleted: {$booking->booking_reference}");
+        return redirect()->route('admin.bookings.index')->with('success', 'Booking deleted.');
+    }
 
-        return redirect()->route('admin.bookings.index')
-            ->with('success', 'Booking deleted successfully.');
+    /** Stream one job photo. Photos are private: never linked from public/. */
+    public function photo(Booking $booking, int $index)
+    {
+        $path = ($booking->photos ?? [])[$index] ?? null;
+
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return response()->file(Storage::disk('local')->path($path), [
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     public function export(Request $request)
     {
-        $query = Booking::query();
+        $filters = $request->validate([
+            'search' => 'nullable|string|max:100',
+            'status' => ['nullable', Rule::in(array_merge(['all'], self::STATUSES))],
+            'service' => ['nullable', Rule::in(array_merge(['all'], array_keys(config('booking.services'))))],
+            'date_from' => 'nullable|date_format:Y-m-d',
+            'date_to' => 'nullable|date_format:Y-m-d',
+        ]);
 
-        // Apply filters if any
-        if ($request->has('status') && $request->status !== 'all') {
-            $query->where('status', $request->status);
-        }
+        $query = $this->filteredQuery($filters)->orderByDesc('appointment_date');
 
-        if ($request->has('date_from') && $request->date_from) {
-            $query->whereDate('created_at', '>=', $request->date_from);
-        }
+        return response()->streamDownload(function () use ($query) {
+            $out = fopen('php://output', 'w');
+            fputcsv($out, ['Booking number', 'Status', 'Service', 'Date', 'Arrival window', 'Customer', 'Phone', 'Email', 'Address', 'Job description', 'Created']);
 
-        if ($request->has('date_to') && $request->date_to) {
-            $query->whereDate('created_at', '<=', $request->date_to);
-        }
+            $query->each(function (Booking $b) use ($out) {
+                fputcsv($out, array_map([$this, 'csvSafe'], [
+                    $b->booking_number, $b->status, $b->type_label,
+                    $b->appointment_date->toDateString(), $b->formatted_time,
+                    $b->full_name, $b->phone, $b->email, $b->full_address,
+                    $b->job_description, $b->created_at?->toDateTimeString(),
+                ]));
+            });
 
-        $bookings = $query->get();
-
-        $headers = [
-            'Content-Type' => 'text/csv',
-            'Content-Disposition' => 'attachment; filename="bookings_' . date('Y-m-d_H-i') . '.csv"',
-        ];
-
-        $callback = function() use ($bookings) {
-            $file = fopen('php://output', 'w');
-
-            // Add BOM for UTF-8
-            fputs($file, $bom = (chr(0xEF) . chr(0xBB) . chr(0xBF)));
-
-            // Header row
-            fputcsv($file, [
-                'Booking Reference',
-                'Customer Name',
-                'Phone',
-                'Email',
-                'Service Type',
-                'Pickup Address',
-                'Drop-off Address',
-                'Pickup Date & Time',
-                'Return Date & Time',
-                'Passengers',
-                'Wheelchair',
-                'Status',
-                'Estimated Cost',
-                'Actual Cost',
-                'Created Date',
-            ]);
-
-            // Data rows
-            foreach ($bookings as $booking) {
-                fputcsv($file, [
-                    $booking->booking_reference,
-                    $booking->first_name . ' ' . $booking->last_name,
-                    $booking->phone,
-                    $booking->email,
-                    ucfirst($booking->service_type),
-                    $booking->pickup_address,
-                    $booking->dropoff_address,
-                    $booking->pickup_datetime->format('Y-m-d H:i'),
-                    $booking->return_datetime ? $booking->return_datetime->format('Y-m-d H:i') : 'N/A',
-                    $booking->passengers,
-                    $booking->wheelchair_required ? 'Yes' : 'No',
-                    ucfirst($booking->status),
-                    '$' . number_format($booking->estimated_cost, 2),
-                    $booking->actual_cost ? '$' . number_format($booking->actual_cost, 2) : 'N/A',
-                    $booking->created_at->format('Y-m-d H:i'),
-                ]);
-            }
-
-            fclose($file);
-        };
-
-        return response()->stream($callback, 200, $headers);
+            fclose($out);
+        }, 'bookings-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv']);
     }
 
-    public function dashboard()
+    private function filteredQuery(array $filters)
     {
-        $today = now()->format('Y-m-d');
-        $weekStart = now()->startOfWeek()->format('Y-m-d');
-        $weekEnd = now()->endOfWeek()->format('Y-m-d');
-        $monthStart = now()->startOfMonth()->format('Y-m-d');
-        $monthEnd = now()->endOfMonth()->format('Y-m-d');
+        $query = Booking::query();
 
-        $stats = [
-            'total' => Booking::count(),
-            'pending' => Booking::where('status', 'pending')->count(),
-            'confirmed' => Booking::where('status', 'confirmed')->count(),
-            'today' => Booking::whereDate('pickup_datetime', $today)->count(),
-            'this_week' => Booking::whereBetween('pickup_datetime', [$weekStart, $weekEnd])->count(),
-            'this_month' => Booking::whereBetween('pickup_datetime', [$monthStart, $monthEnd])->count(),
-            'revenue_estimated' => Booking::sum('estimated_cost'),
-            'revenue_actual' => Booking::sum('actual_cost') ?? 0,
-        ];
+        if (! empty($filters['search'])) {
+            $like = '%' . addcslashes($filters['search'], '%_\\') . '%';
 
-        // Recent bookings
-        $recentBookings = Booking::latest()->take(10)->get();
+            $query->where(function ($q) use ($like) {
+                $q->where('booking_number', 'LIKE', $like)
+                    ->orWhere('first_name', 'LIKE', $like)
+                    ->orWhere('last_name', 'LIKE', $like)
+                    ->orWhere('phone', 'LIKE', $like)
+                    ->orWhere('email', 'LIKE', $like)
+                    ->orWhere('address', 'LIKE', $like)
+                    ->orWhere('city', 'LIKE', $like);
+            });
+        }
 
-        // Bookings by service type
-        $serviceTypeStats = Booking::selectRaw('service_type, COUNT(*) as count')
-            ->groupBy('service_type')
-            ->orderBy('count', 'desc')
-            ->get();
+        if (($filters['status'] ?? 'all') !== 'all' && ! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
 
-        // Bookings by status chart
-        $statusStats = Booking::selectRaw('status, COUNT(*) as count')
-            ->groupBy('status')
-            ->get();
+        if (($filters['service'] ?? 'all') !== 'all' && ! empty($filters['service'])) {
+            $query->where('type', $filters['service']);
+        }
 
-        return view('analysis', compact('stats', 'recentBookings', 'serviceTypeStats', 'statusStats'));
+        if (! empty($filters['date_from'])) {
+            $query->whereDate('appointment_date', '>=', $filters['date_from']);
+        }
+
+        if (! empty($filters['date_to'])) {
+            $query->whereDate('appointment_date', '<=', $filters['date_to']);
+        }
+
+        return $query;
+    }
+
+    /** Stop spreadsheet apps from running customer-entered text as a formula. */
+    private function csvSafe(mixed $value): mixed
+    {
+        if (is_string($value) && $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+
+        return $value;
     }
 }
