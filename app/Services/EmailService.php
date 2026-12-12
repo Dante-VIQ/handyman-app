@@ -9,7 +9,6 @@ use App\Mail\BookingConfirmation;
 use Illuminate\Support\Facades\Log;
 use App\Mail\NewBookingNotification;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\AdminBookingNotification;
 
 class EmailService
 {
@@ -34,7 +33,23 @@ class EmailService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send booking confirmation: ' . $e->getMessage());
+            Log::error('Failed to send booking confirmation', ['exception_class' => get_class($e), 'error' => $e->getMessage()]);
+            return false;
+        }
+    }
+
+    /**
+     * Tell the customer the booking was approved by staff
+     */
+    public function sendConfirmedNotification(Booking $booking): bool
+    {
+        try {
+            Mail::to($booking->email)
+                ->send(new BookingConfirmation($booking, confirmed: true));
+
+            return true;
+        } catch (\Exception $e) {
+            Log::error('Failed to send confirmed notification', ['booking_id' => $booking->id, 'exception_class' => get_class($e), 'error' => $e->getMessage()]);
             return false;
         }
     }
@@ -50,7 +65,7 @@ class EmailService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send admin notification: ' . $e->getMessage());
+            Log::error('Failed to send admin notification', ['exception_class' => get_class($e), 'error' => $e->getMessage()]);
             return false;
         }
     }
@@ -71,7 +86,7 @@ class EmailService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send cancellation notification: ' . $e->getMessage());
+            Log::error('Failed to send cancellation notification', ['exception_class' => get_class($e), 'error' => $e->getMessage()]);
             return false;
         }
     }
@@ -88,7 +103,7 @@ class EmailService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send reschedule notification: ' . $e->getMessage());
+            Log::error('Failed to send reschedule notification', ['exception_class' => get_class($e), 'error' => $e->getMessage()]);
             return false;
         }
     }
@@ -106,23 +121,7 @@ class EmailService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send reminder: ' . $e->getMessage());
-            return false;
-        }
-    }
-
-    /**
-     * Send follow-up email after appointment
-     */
-    public function sendFollowUp(Booking $booking): bool
-    {
-        try {
-            Mail::to($booking->email)
-                ->send(new \App\Mail\BookingFollowUp($booking));
-
-            return true;
-        } catch (\Exception $e) {
-            Log::error('Failed to send follow-up: ' . $e->getMessage());
+            Log::error('Failed to send reminder', ['exception_class' => get_class($e), 'error' => $e->getMessage()]);
             return false;
         }
     }
